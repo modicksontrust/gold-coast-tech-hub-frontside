@@ -1,0 +1,127 @@
+# Goldcoast Technologies Hub Ltd — Platform Development Brief
+
+*To:* Development Team / AI Build Agent
+*From:* Goldcoast Technologies Hub Ltd
+*Project:* Corporate website + membership platform
+
+---
+
+## 1. Project Summary
+
+Build the official website for *Goldcoast Technologies Hub Ltd*, the commercial technology arm of the Goldcoast Developmental Foundation (12+ years of impact work in the Niger Delta). The site is both a corporate presence and a functioning membership platform: visitors can learn about the company and its four products, and register as paying members to access the company's workspace.
+
+Tagline: *"Where the Delta Meets the Digital."*
+
+---
+
+## 2. Tech Stack (recommended, adjust to team preference)
+
+- *Frontend:* React (Next.js) — server-rendered for SEO on public pages, client-rendered for the member dashboard
+- *Backend:* Node.js/Express or Next.js API routes
+- *Database:* PostgreSQL (member records, payments, news/events content)
+- *Auth:* Email/password + email verification (magic-link or code-based)
+- *Payments:* Paystack or Flutterwave (NGN-first, card support) — confirm with company before integration
+- *CMS/Admin:* Custom lightweight admin panel (not a full headless CMS) — non-technical staff must be able to edit News & Updates, Partners, and product blurbs without a deploy
+- *Hosting:* Any standard cloud host (Vercel/Render/AWS) with HTTPS by default
+- *Email:* Transactional email provider (e.g., Postmark/SendGrid) for verification, receipts, renewal reminders
+
+---
+
+## 3. Brand Tokens
+
+| Role | Value |
+|---|---|
+| Primary dark | #0B3B3D (Deep Teal) |
+| Primary | #0E4749 (Delta Teal) |
+| Accent | #C9932B (River Gold) |
+| Accent light | #DDAE47 (Light Gold) |
+| Background | #F3EBD9 (Sandbar) / #FAF6EC |
+| Text | #161613 (Ink) |
+| Display font | Fraunces (headlines, wordmark) |
+| Body font | Inter |
+| Utility/data font | IBM Plex Mono (member IDs, labels, timestamps) |
+| Logo | Delta-fork mark (icon) + "GOLDCOAST / TECHNOLOGIES HUB" wordmark — SVG assets provided separately |
+
+Apply these as design tokens/CSS variables from day one — do not hardcode colors inline.
+
+---
+
+## 4. Site Map & Required Pages
+
+1. *Home* — hero (tagline + mission), 4-product showcase strip, impact/credibility band, latest news preview, footer
+2. *About* — company story, mission/vision/values, leadership, foundation-vs-hub structure explainer
+3. *Our Products* — Tolumor, SkillsBusStop, Access Opportunities, PokiPoki Digital Store: logo, description, key features, external "Visit Platform" link for each. No sign-up flows or deep feature detail here — link out only.
+4. *Partners* — Goldcoast Developmental Foundation, Triax Solicitors (admin-manageable list for future additions)
+5. *Workspaces (Membership)* — public explainer + registration/payment flow (see §5)
+6. *News & Updates* — three content types: Tech Hub in the News, Upcoming Events, Newsletter (sign-up + archive)
+7. *Contact* — general inquiry form with routing (general / partnership / careers / media), company details
+8. *Member Login / Dashboard* — authenticated area (see §5)
+9. *Admin Panel* — internal, authenticated, role-restricted
+
+---
+
+## 5. Core Functional Module: Workspace Membership
+
+This is the platform's only transactional feature — build it carefully.
+
+*Registration & payment flow:*
+1. Visitor creates an account (name, email, phone)
+2. Email verification via code
+3. Select membership tier
+4. Pay online via integrated gateway
+5. On confirmed payment (webhook-verified, not just client-side redirect): auto-generate a unique *Membership ID* — format GTH-[YEAR]-[5-digit sequence], e.g. GTH-2026-00142
+6. Send confirmation email: Membership ID, receipt, access instructions
+7. Set membership status to Active; store renewal date
+
+*Member dashboard:*
+- Membership status card (ID, tier, status, renewal date)
+- Payment/receipt history
+- Profile editing
+- Renewal/upgrade
+- Access feature: if workspace is physical, a booking/check-in view; if digital, an entitlements list (confirm which with the company before building)
+
+*Admin side:*
+- Searchable/filterable member list
+- Manual status override (activate/suspend/extend)
+- Payment reconciliation view
+- CSV export
+
+---
+
+## 6. Content Management Requirements
+
+Admin panel must let non-technical staff edit, without a code deploy:
+- News & Updates items (all three types)
+- Partners list
+- Product blurbs on the Our Products page
+- About page copy (mission/vision/values, leadership)
+
+---
+
+## 7. Non-Functional Requirements
+
+- Mobile-first, fully responsive
+- HTTPS everywhere; encrypted storage for payment/member PII
+- Rate-limited login; role-based access control for admin
+- SEO: meta tags, sitemap.xml, structured data (Article/Event schema for News)
+- Accessible: visible keyboard focus states, sufficient color contrast against the teal/gold/sand palette
+- Page load performance: static pages should be statically generated or cached where possible
+
+---
+
+## 8. Confirm Before Building
+
+- Physical vs. digital workspace access (changes the dashboard's access feature)
+- Number of membership tiers and pricing
+- Final payment gateway choice
+- Newsletter sending: in-platform or via a third-party tool (e.g., Mailchimp) with the site hosting only the sign-up form and archive
+
+---
+
+## 9. Deliverables
+
+- Fully responsive website matching the site map above
+- Member registration, payment, and dashboard flow, end to end
+- Admin panel covering §6
+- Deployed to production with HTTPS
+- Brand assets (logo SVGs, color tokens, type scale) applied consistently across every page
