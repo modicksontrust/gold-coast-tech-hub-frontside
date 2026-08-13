@@ -46,51 +46,59 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-7 ml-auto">
-            {primaryLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
-                  location === link.href ? "text-primary" : "text-foreground/70"
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-            {user ? (
-              <>
-                <Link href="/dashboard" className={cn("text-sm font-medium transition-colors hover:text-primary", location === "/dashboard" ? "text-primary" : "text-foreground/70")}>
-                  Dashboard
+          <nav className="hidden md:flex items-center ml-auto">
+            <div className="flex items-center gap-8 mr-8">
+              {primaryLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "relative text-[13px] font-medium tracking-wide uppercase transition-colors hover:text-primary",
+                    "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-accent after:transition-all",
+                    location === link.href ? "text-primary after:w-full" : "text-foreground/60 after:w-0 hover:after:w-full"
+                  )}
+                >
+                  {link.label}
                 </Link>
-                {user.role === 'admin' && (
-                  <Link href="/admin" className={cn("text-sm font-medium transition-colors hover:text-primary", location.startsWith("/admin") ? "text-primary" : "text-foreground/70")}>
-                    Admin
+              ))}
+              {user && (
+                <>
+                  <Link href="/dashboard" className={cn("relative text-[13px] font-medium tracking-wide uppercase transition-colors hover:text-primary", location === "/dashboard" ? "text-primary" : "text-foreground/60")}>
+                    Dashboard
                   </Link>
-                )}
+                  {user.role === 'admin' && (
+                    <Link href="/admin" className={cn("relative text-[13px] font-medium tracking-wide uppercase transition-colors hover:text-primary", location.startsWith("/admin") ? "text-primary" : "text-foreground/60")}>
+                      Admin
+                    </Link>
+                  )}
+                </>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3 pl-8 border-l border-border/60">
+              {user ? (
                 <Button variant="outline" size="sm" onClick={handleLogout} className="border-primary/20">
                   Log out
                 </Button>
-              </>
-            ) : (
-              <>
-                <Link href="/login" className="text-sm font-medium text-foreground/70 hover:text-primary">
-                  Sign In
-                </Link>
-                <Button asChild size="sm">
-                  <Link href="/register">
-                    Join Hub <ArrowRight className="w-4 h-4 ml-1.5" />
-                  </Link>
-                </Button>
-              </>
-            )}
+              ) : (
+                <>
+                  <Button asChild variant="ghost" size="sm" className="text-foreground/70">
+                    <Link href="/login">Sign In</Link>
+                  </Button>
+                  <Button asChild size="sm">
+                    <Link href="/register">
+                      Join Hub <ArrowRight className="w-4 h-4 ml-1.5" />
+                    </Link>
+                  </Button>
+                </>
+              )}
+            </div>
           </nav>
 
           {/* Menu Toggle (all links on mobile, secondary links on desktop) */}
           <button
             aria-label="Open menu"
-            className="p-2 -mr-2 ml-auto md:ml-0 rounded-md text-foreground/70 hover:text-foreground hover:bg-muted/60 transition-colors"
+            className="p-2 -mr-2 ml-auto md:ml-1 rounded-md text-foreground/70 hover:text-foreground hover:bg-muted/60 transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
