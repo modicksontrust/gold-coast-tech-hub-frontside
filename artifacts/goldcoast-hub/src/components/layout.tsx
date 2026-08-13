@@ -37,68 +37,63 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background selection:bg-primary selection:text-primary-foreground">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-12 w-auto object-contain" />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-6">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-9 w-auto object-contain" />
             <span className="font-serif font-semibold text-lg hidden sm:inline-block tracking-tight text-foreground">
               Goldcoast Tech Hub
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            <div className="flex items-center gap-6">
-              {primaryLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "text-sm font-medium transition-colors hover:text-primary",
-                    location === link.href ? "text-primary font-semibold" : "text-foreground/70"
-                  )}
-                >
-                  {link.label}
+          <nav className="hidden md:flex items-center gap-7 ml-auto">
+            {primaryLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "text-sm font-medium transition-colors hover:text-primary",
+                  location === link.href ? "text-primary" : "text-foreground/70"
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
+            {user ? (
+              <>
+                <Link href="/dashboard" className={cn("text-sm font-medium transition-colors hover:text-primary", location === "/dashboard" ? "text-primary" : "text-foreground/70")}>
+                  Dashboard
                 </Link>
-              ))}
-            </div>
-            
-            <div className="flex items-center gap-4 pl-6 border-l border-border/50">
-              {user ? (
-                <>
-                  <Link href="/dashboard" className="text-sm font-medium text-foreground/70 hover:text-primary">
-                    Dashboard
+                {user.role === 'admin' && (
+                  <Link href="/admin" className={cn("text-sm font-medium transition-colors hover:text-primary", location.startsWith("/admin") ? "text-primary" : "text-foreground/70")}>
+                    Admin
                   </Link>
-                  {user.role === 'admin' && (
-                    <Link href="/admin" className="text-sm font-medium text-foreground/70 hover:text-primary">
-                      Admin
-                    </Link>
-                  )}
-                  <Button variant="outline" size="sm" onClick={handleLogout} className="border-primary/20">
-                    Log out
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Link href="/login" className="text-sm font-medium text-foreground/70 hover:text-primary">
-                    Sign In
+                )}
+                <Button variant="outline" size="sm" onClick={handleLogout} className="border-primary/20">
+                  Log out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link href="/login" className="text-sm font-medium text-foreground/70 hover:text-primary">
+                  Sign In
+                </Link>
+                <Button asChild size="sm">
+                  <Link href="/register">
+                    Join Hub <ArrowRight className="w-4 h-4 ml-1.5" />
                   </Link>
-                  <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                      <Link href="/register">
-                        Join Hub <ArrowRight className="w-4 h-4 ml-2" />
-                      </Link>
-                    </Button>
-                </>
-              )}
-            </div>
+                </Button>
+              </>
+            )}
           </nav>
 
           {/* Menu Toggle (all links on mobile, secondary links on desktop) */}
           <button
             aria-label="Open menu"
-            className="p-2 -mr-2 md:ml-2 md:-mr-0 text-foreground/70 hover:text-foreground"
+            className="p-2 -mr-2 ml-auto md:ml-0 rounded-md text-foreground/70 hover:text-foreground hover:bg-muted/60 transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
