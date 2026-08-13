@@ -22,14 +22,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const navLinks = [
+  const primaryLinks = [
     { href: "/about", label: "About" },
     { href: "/products", label: "Products" },
     { href: "/membership", label: "Membership" },
+  ];
+  const secondaryLinks = [
     { href: "/news", label: "News" },
     { href: "/partners", label: "Partners" },
     { href: "/contact", label: "Contact" },
   ];
+  const navLinks = [...primaryLinks, ...secondaryLinks];
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background selection:bg-primary selection:text-primary-foreground">
@@ -45,7 +48,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
             <div className="flex items-center gap-6">
-              {navLinks.map((link) => (
+              {primaryLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -89,18 +92,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </nav>
 
-          {/* Mobile Menu Toggle */}
+          {/* Menu Toggle (all links on mobile, secondary links on desktop) */}
           <button
-            className="md:hidden p-2 -mr-2 text-foreground/70 hover:text-foreground"
+            aria-label="Open menu"
+            className="p-2 -mr-2 md:ml-2 md:-mr-0 text-foreground/70 hover:text-foreground"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
-        {/* Mobile Nav */}
+        {/* Expanded Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-b border-border/50 bg-background pb-6 animate-in slide-in-from-top-2">
+          <div className="border-b border-border/50 bg-background pb-6 animate-in slide-in-from-top-2">
             <div className="container mx-auto px-4 flex flex-col gap-4 pt-4">
               {navLinks.map((link) => (
                 <Link
@@ -109,6 +113,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={cn(
                     "text-lg font-medium transition-colors py-2 border-b border-border/30",
+                    // Primary links are already visible in the desktop nav bar
+                    primaryLinks.some((p) => p.href === link.href) && "md:hidden",
                     location === link.href ? "text-primary" : "text-foreground/80"
                   )}
                 >
@@ -116,7 +122,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </Link>
               ))}
               
-              <div className="pt-4 flex flex-col gap-3">
+              <div className="pt-4 flex flex-col gap-3 md:hidden">
                 {user ? (
                   <>
                     <Button asChild variant="outline" className="w-full justify-start">
