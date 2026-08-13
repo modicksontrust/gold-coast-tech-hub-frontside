@@ -48,7 +48,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </button>
 
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-9 w-auto object-contain" />
+            <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-9 w-9 object-contain rounded-md border border-accent/60 p-0.5" />
             <span className="font-serif font-semibold text-lg hidden sm:inline-block tracking-tight text-foreground">
               Goldcoast Tech Hub
             </span>
