@@ -38,6 +38,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-[100dvh] flex flex-col bg-background selection:bg-primary selection:text-primary-foreground">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-6">
+          {/* Hamburger (all links on mobile, secondary links on desktop) */}
+          <button
+            aria-label="Open menu"
+            className="-ml-2 h-9 w-9 shrink-0 flex items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted transition-colors"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-9 w-auto object-contain" />
             <span className="font-serif font-semibold text-lg hidden sm:inline-block tracking-tight text-foreground">
@@ -75,14 +84,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
               )}
             </div>
 
-            <button
-              aria-label="Open menu"
-              className="mr-8 h-9 w-9 flex items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted transition-colors"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-
             <div className="flex items-center gap-3 pl-8 border-l border-border/60">
               {user ? (
                 <Button variant="outline" size="sm" onClick={handleLogout} className="border-primary/20">
@@ -103,14 +104,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </nav>
 
-          {/* Hamburger (mobile) */}
-          <button
-            aria-label="Open menu"
-            className="md:hidden ml-auto h-9 w-9 flex items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted transition-colors"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
 
         {/* Expanded Menu */}
