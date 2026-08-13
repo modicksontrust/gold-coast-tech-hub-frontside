@@ -299,6 +299,20 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Partner"
+  /team:
+    get:
+      operationId: listTeam
+      tags: [content]
+      summary: List team members
+      responses:
+        "200":
+          description: Team members
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TeamMember"
   /news:
     get:
       operationId: listNews
@@ -540,6 +554,63 @@ paths:
       operationId: deleteNewsItem
       tags: [admin]
       summary: Delete a news item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /admin/team:
+    post:
+      operationId: createTeamMember
+      tags: [admin]
+      summary: Add a team member
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TeamMemberInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamMember"
+  /admin/team/{id}:
+    patch:
+      operationId: updateTeamMember
+      tags: [admin]
+      summary: Update a team member
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TeamMemberUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamMember"
+    delete:
+      operationId: deleteTeamMember
+      tags: [admin]
+      summary: Remove a team member
       parameters:
         - name: id
           in: path
@@ -816,6 +887,34 @@ components:
         name: { type: string }
         description: { type: string }
         url: { type: string }
+        sortOrder: { type: integer }
+    TeamMember:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        role: { type: string }
+        bio: { type: string }
+        photoUrl: { type: ["string", "null"] }
+        sortOrder: { type: integer }
+      required: [id, name, role, bio, sortOrder]
+    TeamMemberInput:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        role: { type: string, minLength: 1 }
+        bio: { type: string }
+        photoUrl: { type: string }
+        sortOrder: { type: integer }
+      required: [name, role, bio]
+    TeamMemberUpdate:
+      type: object
+      minProperties: 1
+      properties:
+        name: { type: string, minLength: 1 }
+        role: { type: string, minLength: 1 }
+        bio: { type: string }
+        photoUrl: { type: string }
         sortOrder: { type: integer }
     NewsItem:
       type: object

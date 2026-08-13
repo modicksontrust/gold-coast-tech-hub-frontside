@@ -16,6 +16,7 @@ import Home from './pages/home';
 import About from './pages/about';
 import Products from './pages/products';
 import Partners from './pages/partners';
+import Team from './pages/team';
 import Membership from './pages/membership';
 import News from './pages/news';
 import NewsSingle from './pages/news-single';
@@ -37,6 +38,7 @@ function Router() {
           <Route path="/about" component={About} />
           <Route path="/products" component={Products} />
           <Route path="/partners" component={Partners} />
+          <Route path="/team" component={Team} />
           <Route path="/membership" component={Membership} />
           <Route path="/news" component={News} />
           <Route path="/news/:id" component={NewsSingle} />

@@ -270,6 +270,20 @@ export const ListPartnersResponse = zod.array(ListPartnersResponseItem)
 
 
 /**
+ * @summary List team members
+ */
+export const ListTeamResponseItem = zod.object({
+  "id": zod.int(),
+  "name": zod.string(),
+  "role": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string().nullish(),
+  "sortOrder": zod.int()
+})
+export const ListTeamResponse = zod.array(ListTeamResponseItem)
+
+
+/**
  * @summary List news items (optionally filter by type)
  */
 export const ListNewsQueryParams = zod.object({
@@ -519,6 +533,72 @@ export const DeleteNewsItemParams = zod.object({
 })
 
 export const DeleteNewsItemResponse = zod.object({
+  "message": zod.string()
+})
+
+
+/**
+ * @summary Add a team member
+ */
+
+
+
+
+export const CreateTeamMemberBody = zod.object({
+  "name": zod.string().min(1),
+  "role": zod.string().min(1),
+  "bio": zod.string(),
+  "photoUrl": zod.string().optional(),
+  "sortOrder": zod.int().optional()
+})
+
+export const CreateTeamMemberResponse = zod.object({
+  "id": zod.int(),
+  "name": zod.string(),
+  "role": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string().nullish(),
+  "sortOrder": zod.int()
+})
+
+
+/**
+ * @summary Update a team member
+ */
+export const UpdateTeamMemberParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+
+
+
+
+export const UpdateTeamMemberBody = zod.object({
+  "name": zod.string().min(1).optional(),
+  "role": zod.string().min(1).optional(),
+  "bio": zod.string().optional(),
+  "photoUrl": zod.string().optional(),
+  "sortOrder": zod.int().optional()
+})
+
+export const UpdateTeamMemberResponse = zod.object({
+  "id": zod.int(),
+  "name": zod.string(),
+  "role": zod.string(),
+  "bio": zod.string(),
+  "photoUrl": zod.string().nullish(),
+  "sortOrder": zod.int()
+})
+
+
+/**
+ * @summary Remove a team member
+ */
+export const DeleteTeamMemberParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const DeleteTeamMemberResponse = zod.object({
   "message": zod.string()
 })
 

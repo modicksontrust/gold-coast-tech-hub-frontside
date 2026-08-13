@@ -5,6 +5,7 @@ import {
   productsTable,
   partnersTable,
   newsItemsTable,
+  teamMembersTable,
   contentBlocksTable,
   newsletterSubscribersTable,
   contactMessagesTable,
@@ -44,6 +45,14 @@ router.get("/partners", async (_req, res): Promise<void> => {
     .select()
     .from(partnersTable)
     .orderBy(partnersTable.sortOrder);
+  res.json(rows);
+});
+
+router.get("/team", async (_req, res): Promise<void> => {
+  const rows = await db
+    .select()
+    .from(teamMembersTable)
+    .orderBy(teamMembersTable.sortOrder);
   res.json(rows);
 });
 

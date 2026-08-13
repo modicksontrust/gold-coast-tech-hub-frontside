@@ -9,6 +9,7 @@ import {
   bookingsTable,
   newsItemsTable,
   partnersTable,
+  teamMembersTable,
   productsTable,
   contentBlocksTable,
   newsletterSubscribersTable,
@@ -23,6 +24,10 @@ import {
   UpdateNewsItemBody,
   DeleteNewsItemParams,
   CreatePartnerBody,
+  CreateTeamMemberBody,
+  UpdateTeamMemberParams,
+  UpdateTeamMemberBody,
+  DeleteTeamMemberParams,
   UpdatePartnerParams,
   UpdatePartnerBody,
   DeletePartnerParams,
@@ -247,6 +252,45 @@ router.delete("/admin/news/:id", async (req, res): Promise<void> => {
     return;
   }
   await db.delete(newsItemsTable).where(eq(newsItemsTable.id, params.data.id));
+  res.json({ message: "Deleted" });
+});
+
+router.post("/admin/team", async (req, res): Promise<void> => {
+  const parsed = CreateTeamMemberBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ message: "Invalid input" });
+    return;
+  }
+  const [row] = await db.insert(teamMembersTable).values(parsed.data).returning();
+  res.status(201).json(row);
+});
+
+router.patch("/admin/team/:id", async (req, res): Promise<void> => {
+  const params = UpdateTeamMemberParams.safeParse(req.params);
+  const body = UpdateTeamMemberBody.safeParse(req.body);
+  if (!params.success || !body.success || Object.keys(body.data).length === 0) {
+    res.status(400).json({ message: "Invalid input" });
+    return;
+  }
+  const [row] = await db
+    .update(teamMembersTable)
+    .set(body.data)
+    .where(eq(teamMembersTable.id, params.data.id))
+    .returning();
+  if (!row) {
+    res.status(404).json({ message: "Team member not found" });
+    return;
+  }
+  res.json(row);
+});
+
+router.delete("/admin/team/:id", async (req, res): Promise<void> => {
+  const params = DeleteTeamMemberParams.safeParse(req.params);
+  if (!params.success) {
+    res.status(400).json({ message: "Invalid id" });
+    return;
+  }
+  await db.delete(teamMembersTable).where(eq(teamMembersTable.id, params.data.id));
   res.json({ message: "Deleted" });
 });
 

@@ -24,6 +24,15 @@ export const partnersTable = pgTable("partners", {
   sortOrder: integer("sort_order").notNull().default(0),
 });
 
+export const teamMembersTable = pgTable("team_members", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  role: text("role").notNull(),
+  bio: text("bio").notNull(),
+  photoUrl: text("photo_url"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
 export const newsItemsTable = pgTable("news_items", {
   id: serial("id").primaryKey(),
   type: text("type").notNull(), // in_the_news | event | newsletter
@@ -66,5 +75,6 @@ export const contactMessagesTable = pgTable("contact_messages", {
 
 export type Product = typeof productsTable.$inferSelect;
 export type Partner = typeof partnersTable.$inferSelect;
+export type TeamMember = typeof teamMembersTable.$inferSelect;
 export type NewsItem = typeof newsItemsTable.$inferSelect;
 export type ContentBlock = typeof contentBlocksTable.$inferSelect;

@@ -229,6 +229,36 @@ export interface PartnerUpdate {
   sortOrder?: number;
 }
 
+export interface TeamMember {
+  id: number;
+  name: string;
+  role: string;
+  bio: string;
+  /** @nullable */
+  photoUrl?: string | null;
+  sortOrder: number;
+}
+
+export interface TeamMemberInput {
+  /** @minLength 1 */
+  name: string;
+  /** @minLength 1 */
+  role: string;
+  bio: string;
+  photoUrl?: string;
+  sortOrder?: number;
+}
+
+export interface TeamMemberUpdate {
+  /** @minLength 1 */
+  name?: string;
+  /** @minLength 1 */
+  role?: string;
+  bio?: string;
+  photoUrl?: string;
+  sortOrder?: number;
+}
+
 export type NewsItemType = typeof NewsItemType[keyof typeof NewsItemType];
 
 

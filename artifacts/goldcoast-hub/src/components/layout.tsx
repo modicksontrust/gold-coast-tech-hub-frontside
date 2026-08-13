@@ -30,6 +30,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const secondaryLinks = [
     { href: "/news", label: "News" },
     { href: "/partners", label: "Partners" },
+    { href: "/team", label: "Team" },
     { href: "/contact", label: "Contact" },
   ];
   const navLinks = [...primaryLinks, ...secondaryLinks];
