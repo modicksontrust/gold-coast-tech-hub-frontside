@@ -1,7 +1,13 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "./ui/button";
 import { useGetCurrentUser, useLogout } from "@workspace/api-client-react";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -61,6 +67,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   {link.label}
                 </Link>
               ))}
+              <DropdownMenu>
+                <DropdownMenuTrigger className="flex items-center gap-1 text-[13px] font-medium tracking-wide uppercase text-foreground/60 hover:text-primary transition-colors outline-none">
+                  More <ChevronDown className="w-3.5 h-3.5" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {secondaryLinks.map((link) => (
+                    <DropdownMenuItem key={link.href} asChild>
+                      <Link href={link.href} className="cursor-pointer">
+                        {link.label}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
               {user && (
                 <>
                   <Link href="/dashboard" className={cn("relative text-[13px] font-medium tracking-wide uppercase transition-colors hover:text-primary", location === "/dashboard" ? "text-primary" : "text-foreground/60")}>
@@ -95,10 +115,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </nav>
 
-          {/* Menu Toggle (all links on mobile, secondary links on desktop) */}
+          {/* Hamburger (mobile) */}
           <button
             aria-label="Open menu"
-            className="ml-auto md:ml-2 h-9 w-9 flex items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted transition-colors"
+            className="md:hidden ml-auto h-9 w-9 flex items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
