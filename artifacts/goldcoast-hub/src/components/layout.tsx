@@ -48,7 +48,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </button>
 
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-9 w-9 object-contain rounded-md border border-accent/60 p-0.5" />
+            <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-9 w-9 object-cover rounded-md border border-accent/60" />
             <span className="font-serif font-semibold text-lg hidden sm:inline-block tracking-tight text-foreground">
               Goldcoast Tech Hub
             </span>
@@ -174,7 +174,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
             <div className="md:col-span-1 space-y-6">
               <Link href="/" className="flex items-center gap-3">
-                <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-10 w-auto object-contain brightness-0 invert" />
+                <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-10 w-10 object-cover rounded-md border border-accent/40" />
               </Link>
               <p className="text-secondary-foreground/70 text-sm leading-relaxed max-w-xs">
                 Where the Delta Meets the Digital. 
