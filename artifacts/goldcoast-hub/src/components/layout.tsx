@@ -75,6 +75,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
               )}
             </div>
 
+            <button
+              aria-label="Open menu"
+              className="mr-8 h-9 w-9 flex items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted transition-colors"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+
             <div className="flex items-center gap-3 pl-8 border-l border-border/60">
               {user ? (
                 <Button variant="outline" size="sm" onClick={handleLogout} className="border-primary/20">
@@ -95,10 +103,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </nav>
 
-          {/* Hamburger (all links on mobile, secondary links on desktop) */}
+          {/* Hamburger (mobile) */}
           <button
             aria-label="Open menu"
-            className="ml-auto md:ml-2 h-9 w-9 flex items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted transition-colors"
+            className="md:hidden ml-auto h-9 w-9 flex items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
