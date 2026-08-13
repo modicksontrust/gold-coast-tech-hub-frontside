@@ -98,7 +98,7 @@ router.post("/auth/login", async (req, res): Promise<void> => {
     .from(usersTable)
     .where(eq(usersTable.email, normalizedEmail));
 
-  if (!user || !verifyPassword(parsed.data.password, user.passwordHash)) {
+  if (!user || !verifyPassword(parsed.data.password.trim(), user.passwordHash)) {
     res.status(401).json({ message: "Invalid email or password" });
     return;
   }

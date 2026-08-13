@@ -65,6 +65,9 @@ export default function Login() {
               <Input 
                 {...form.register("email")} 
                 type="email" 
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 className="mt-1 h-12"
                 placeholder="you@example.com"
               />
