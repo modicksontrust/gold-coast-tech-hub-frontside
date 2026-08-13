@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Goldcoast Technologies Hub"
+description = "Corporate website and membership platform for Goldcoast Technologies Hub Ltd — the commercial technology arm of the Goldcoast Developmental Foundation. Visitors learn about the company and its four products, register as paying members, book workspace check-ins, and staff manage content and members via an admin panel."
+version = "1.0.0"
+id = "artifacts/goldcoast-hub"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19665
+
+[services.development]
+run = "pnpm --filter @workspace/goldcoast-hub run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/goldcoast-hub", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/goldcoast-hub/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19665"
+BASE_PATH = "/"

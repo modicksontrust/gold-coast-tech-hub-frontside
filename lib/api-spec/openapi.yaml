@@ -3,20 +3,23 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Goldcoast Technologies Hub API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
-    description: Health operations
+  - name: auth
+  - name: membership
+  - name: bookings
+  - name: content
+  - name: admin
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +27,909 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Create an account (sends a verification code)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterInput"
+      responses:
+        "201":
+          description: Account created, verification code issued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerificationIssued"
+        "400":
+          description: Invalid input or email already registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /auth/verify:
+    post:
+      operationId: verifyEmail
+      tags: [auth]
+      summary: Verify email with the emailed code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyInput"
+      responses:
+        "200":
+          description: Verified and logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          description: Invalid code
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Log in with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Log out
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get the current logged-in user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Not logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /auth/profile:
+    patch:
+      operationId: updateProfile
+      tags: [auth]
+      summary: Update profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileUpdate"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+  /tiers:
+    get:
+      operationId: listTiers
+      tags: [membership]
+      summary: List membership tiers
+      responses:
+        "200":
+          description: Tiers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tier"
+  /membership:
+    get:
+      operationId: getMembership
+      tags: [membership]
+      summary: Get the current user's membership
+      responses:
+        "200":
+          description: Membership (null fields if none)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Membership"
+        "404":
+          description: No membership
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /membership/subscribe:
+    post:
+      operationId: subscribeMembership
+      tags: [membership]
+      summary: Pay for a tier (demo gateway) and activate membership
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscribeInput"
+      responses:
+        "201":
+          description: Membership activated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Membership"
+        "400":
+          description: Payment failed or invalid tier
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /payments:
+    get:
+      operationId: listMyPayments
+      tags: [membership]
+      summary: List the current user's payments/receipts
+      responses:
+        "200":
+          description: Payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Payment"
+  /bookings:
+    get:
+      operationId: listMyBookings
+      tags: [bookings]
+      summary: List the current user's workspace bookings
+      responses:
+        "200":
+          description: Bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Booking"
+    post:
+      operationId: createBooking
+      tags: [bookings]
+      summary: Book a workspace slot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingInput"
+      responses:
+        "201":
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "400":
+          description: Invalid booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /bookings/{id}:
+    delete:
+      operationId: cancelBooking
+      tags: [bookings]
+      summary: Cancel a booking
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Cancelled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /products:
+    get:
+      operationId: listProducts
+      tags: [content]
+      summary: List the four products
+      responses:
+        "200":
+          description: Products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+  /partners:
+    get:
+      operationId: listPartners
+      tags: [content]
+      summary: List partners
+      responses:
+        "200":
+          description: Partners
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Partner"
+  /news:
+    get:
+      operationId: listNews
+      tags: [content]
+      summary: List news items (optionally filter by type)
+      parameters:
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [in_the_news, event, newsletter]
+      responses:
+        "200":
+          description: News items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NewsItem"
+  /news/{id}:
+    get:
+      operationId: getNewsItem
+      tags: [content]
+      summary: Get a single news item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: News item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsItem"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /about:
+    get:
+      operationId: getAboutContent
+      tags: [content]
+      summary: Get About page content blocks
+      responses:
+        "200":
+          description: About content
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContentBlock"
+  /newsletter/subscribe:
+    post:
+      operationId: subscribeNewsletter
+      tags: [content]
+      summary: Subscribe to the newsletter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsletterInput"
+      responses:
+        "201":
+          description: Subscribed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [content]
+      summary: Submit a contact inquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Admin dashboard summary stats
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+  /admin/members:
+    get:
+      operationId: listMembers
+      tags: [admin]
+      summary: Search/filter members
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema: { type: string }
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [none, pending, active, suspended, expired]
+      responses:
+        "200":
+          description: Members
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MemberRecord"
+  /admin/members/{id}/status:
+    patch:
+      operationId: updateMemberStatus
+      tags: [admin]
+      summary: Override a member's status / extend renewal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberStatusUpdate"
+      responses:
+        "200":
+          description: Updated member
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberRecord"
+  /admin/payments:
+    get:
+      operationId: listAllPayments
+      tags: [admin]
+      summary: Payment reconciliation list
+      responses:
+        "200":
+          description: Payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Payment"
+  /admin/messages:
+    get:
+      operationId: listContactMessages
+      tags: [admin]
+      summary: List contact inquiries
+      responses:
+        "200":
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContactMessage"
+  /admin/subscribers:
+    get:
+      operationId: listNewsletterSubscribers
+      tags: [admin]
+      summary: List newsletter subscribers
+      responses:
+        "200":
+          description: Subscribers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NewsletterSubscriber"
+  /admin/news:
+    post:
+      operationId: createNewsItem
+      tags: [admin]
+      summary: Create a news item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsItem"
+  /admin/news/{id}:
+    patch:
+      operationId: updateNewsItem
+      tags: [admin]
+      summary: Update a news item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsItemUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsItem"
+    delete:
+      operationId: deleteNewsItem
+      tags: [admin]
+      summary: Delete a news item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /admin/partners:
+    post:
+      operationId: createPartner
+      tags: [admin]
+      summary: Add a partner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PartnerInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Partner"
+  /admin/partners/{id}:
+    patch:
+      operationId: updatePartner
+      tags: [admin]
+      summary: Update a partner
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PartnerUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Partner"
+    delete:
+      operationId: deletePartner
+      tags: [admin]
+      summary: Remove a partner
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /admin/products/{id}:
+    patch:
+      operationId: updateProduct
+      tags: [admin]
+      summary: Update a product blurb
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+  /admin/about/{key}:
+    put:
+      operationId: updateAboutContent
+      tags: [admin]
+      summary: Update an About page content block
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContentBlockUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentBlock"
 components:
   schemas:
     HealthStatus:
       type: object
       properties:
-        status:
-          type: string
+        status: { type: string }
+      required: [status]
+    ApiMessage:
+      type: object
+      properties:
+        message: { type: string }
+      required: [message]
+    VerificationIssued:
+      type: object
+      description: In demo mode the code is returned so the flow can be completed without an email provider.
+      properties:
+        userId: { type: integer }
+        email: { type: string }
+        demoCode: { type: ["string", "null"] }
+      required: [userId, email]
+    RegisterInput:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        email: { type: string, format: email }
+        phone: { type: string, minLength: 5 }
+        password: { type: string, minLength: 8 }
+      required: [name, email, phone, password]
+    VerifyInput:
+      type: object
+      properties:
+        email: { type: string, format: email }
+        code: { type: string, minLength: 4 }
+      required: [email, code]
+    LoginInput:
+      type: object
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 1 }
+      required: [email, password]
+    ProfileUpdate:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        phone: { type: string, minLength: 5 }
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        role: { type: string, enum: [member, admin] }
+        emailVerified: { type: boolean }
+        createdAt: { type: string }
+      required: [id, name, email, phone, role, emailVerified, createdAt]
+    Tier:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        priceNgn: { type: integer }
+        periodMonths: { type: integer }
+        description: { type: string }
+        features:
+          type: array
+          items: { type: string }
+      required: [id, name, priceNgn, periodMonths, description, features]
+    SubscribeInput:
+      type: object
+      properties:
+        tierId: { type: integer }
+      required: [tierId]
+    Membership:
+      type: object
+      properties:
+        id: { type: integer }
+        membershipId: { type: string }
+        tierId: { type: integer }
+        tierName: { type: string }
+        status: { type: string, enum: [pending, active, suspended, expired] }
+        startedAt: { type: string }
+        renewsAt: { type: string }
+      required: [id, membershipId, tierId, tierName, status, startedAt, renewsAt]
+    Payment:
+      type: object
+      properties:
+        id: { type: integer }
+        userId: { type: integer }
+        userName: { type: ["string", "null"] }
+        membershipId: { type: ["string", "null"] }
+        amountNgn: { type: integer }
+        description: { type: string }
+        reference: { type: string }
+        status: { type: string, enum: [success, failed, refunded] }
+        createdAt: { type: string }
+      required: [id, userId, amountNgn, description, reference, status, createdAt]
+    Booking:
+      type: object
+      properties:
+        id: { type: integer }
+        userId: { type: integer }
+        date: { type: string }
+        slot: { type: string, enum: [morning, afternoon, full_day] }
+        space: { type: string, enum: [hot_desk, meeting_room, private_office] }
+        status: { type: string, enum: [booked, checked_in, cancelled] }
+        createdAt: { type: string }
+      required: [id, userId, date, slot, space, status, createdAt]
+    BookingInput:
+      type: object
+      properties:
+        date: { type: string }
+        slot: { type: string, enum: [morning, afternoon, full_day] }
+        space: { type: string, enum: [hot_desk, meeting_room, private_office] }
+      required: [date, slot, space]
+    Product:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        tagline: { type: string }
+        description: { type: string }
+        features:
+          type: array
+          items: { type: string }
+        url: { type: string }
+        sortOrder: { type: integer }
+      required: [id, name, tagline, description, features, url, sortOrder]
+    ProductUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        tagline: { type: string }
+        description: { type: string }
+        features:
+          type: array
+          items: { type: string }
+        url: { type: string }
+    Partner:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        description: { type: string }
+        url: { type: ["string", "null"] }
+        sortOrder: { type: integer }
+      required: [id, name, description, sortOrder]
+    PartnerInput:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        description: { type: string }
+        url: { type: string }
+        sortOrder: { type: integer }
+      required: [name, description]
+    PartnerUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        description: { type: string }
+        url: { type: string }
+        sortOrder: { type: integer }
+    NewsItem:
+      type: object
+      properties:
+        id: { type: integer }
+        type: { type: string, enum: [in_the_news, event, newsletter] }
+        title: { type: string }
+        excerpt: { type: string }
+        body: { type: string }
+        eventDate: { type: ["string", "null"] }
+        eventLocation: { type: ["string", "null"] }
+        publishedAt: { type: string }
+      required: [id, type, title, excerpt, body, publishedAt]
+    NewsItemInput:
+      type: object
+      properties:
+        type: { type: string, enum: [in_the_news, event, newsletter] }
+        title: { type: string, minLength: 1 }
+        excerpt: { type: string }
+        body: { type: string }
+        eventDate: { type: string }
+        eventLocation: { type: string }
+      required: [type, title, excerpt, body]
+    NewsItemUpdate:
+      type: object
+      properties:
+        type: { type: string, enum: [in_the_news, event, newsletter] }
+        title: { type: string }
+        excerpt: { type: string }
+        body: { type: string }
+        eventDate: { type: string }
+        eventLocation: { type: string }
+    ContentBlock:
+      type: object
+      properties:
+        key: { type: string }
+        title: { type: string }
+        body: { type: string }
+      required: [key, title, body]
+    ContentBlockUpdate:
+      type: object
+      properties:
+        title: { type: string }
+        body: { type: string }
+      required: [title, body]
+    NewsletterInput:
+      type: object
+      properties:
+        email: { type: string, format: email }
+        name: { type: string }
+      required: [email]
+    NewsletterSubscriber:
+      type: object
+      properties:
+        id: { type: integer }
+        email: { type: string }
+        name: { type: ["string", "null"] }
+        createdAt: { type: string }
+      required: [id, email, createdAt]
+    ContactInput:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        email: { type: string, format: email }
+        category: { type: string, enum: [general, partnership, careers, media] }
+        message: { type: string, minLength: 1 }
+      required: [name, email, category, message]
+    ContactMessage:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        category: { type: string, enum: [general, partnership, careers, media] }
+        message: { type: string }
+        createdAt: { type: string }
+      required: [id, name, email, category, message, createdAt]
+    AdminStats:
+      type: object
+      properties:
+        totalMembers: { type: integer }
+        activeMembers: { type: integer }
+        pendingMembers: { type: integer }
+        suspendedMembers: { type: integer }
+        revenueNgn: { type: integer }
+        paymentsCount: { type: integer }
+        upcomingBookings: { type: integer }
+        newsletterSubscribers: { type: integer }
       required:
-        - status
-
+        [
+          totalMembers,
+          activeMembers,
+          pendingMembers,
+          suspendedMembers,
+          revenueNgn,
+          paymentsCount,
+          upcomingBookings,
+          newsletterSubscribers,
+        ]
+    MemberStatusUpdate:
+      type: object
+      properties:
+        status: { type: string, enum: [active, suspended, expired] }
+        extendMonths: { type: integer }
+    MemberRecord:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        membershipId: { type: ["string", "null"] }
+        tierName: { type: ["string", "null"] }
+        status: { type: string }
+        renewsAt: { type: ["string", "null"] }
+        createdAt: { type: string }
+      required: [id, name, email, phone, status, createdAt]
