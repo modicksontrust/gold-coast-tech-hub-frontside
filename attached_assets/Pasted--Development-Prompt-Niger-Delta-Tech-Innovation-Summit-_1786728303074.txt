@@ -1,0 +1,204 @@
+# Development Prompt: Niger Delta Tech & Innovation Summit Platform
+**For: Goldcoast Technologies Hub — Replit build**
+
+## Context
+Add a Summit application & journey system directly into the existing Goldcoast Technologies Hub website (same Replit project, same codebase/database/admin login — not a separate app).
+
+The **Niger Delta Tech & Innovation Summit** is a yearly recurring flagship event under Goldcoast Technologies Hub. Each year has a theme; 2026's theme is AI & Digital Skills. It is open to general public applications — sponsorship (Tantita, state governments, individual politicians) funds specific slots but is never required to apply.
+
+## 1. The 30-Day Program Structure
+Every accepted applicant moves through a fixed 30-day arc:
+
+| Phase | Duration | Format | What happens |
+|---|---|---|---|
+| Application & Review | — | — | Applicant applies; admin reviews (experience level, payment/sponsorship status, etc.) |
+| Program Orientation | Immediately after approval, before Week 1 | Remote (mandatory video + task) | Applicant watches an orientation video and passes an AI-graded orientation exercise on the program's rules and regulations before Week 1 content unlocks |
+| Online Courses | Weeks 1–2 | Remote | Video lessons + tasks; applicant must pass tasks to continue |
+| Online Bootcamp | Week 3 | Remote, intensive | More hands-on remote sessions/tasks |
+| Specialization Orientation | End of Week 3, before track room | Remote (mandatory video + task) | Applicant watches a rules-and-regulations video specific to the specialization/track stage and passes an AI-graded exercise before entering their chosen track room |
+| Physical Bootcamp Orientation | Before Week 4 travel | Remote (mandatory video + task) | Applicant watches a rules-and-regulations video specific to the physical bootcamp and passes an AI-graded exercise before physical bootcamp logistics unlock |
+| Physical Bootcamp | Week 4 (6 days) | In-person, state-rotating | Applicant builds their own product under an assigned expert mentor |
+| Grand Finale Summit | Day 30 | In-person | Awards, project presentations, commendations, ceremonies |
+
+Course/video content is not ready yet — build the structural shell (weeks → modules → lessons → tasks) so an admin can populate content later. Do not hardcode any real course content.
+
+**Orientation gating rule (three checkpoints)**: at three points in the journey, the applicant must complete a dedicated orientation video plus an AI-graded orientation exercise, using the same video-completion and AI-grading mechanics as regular lesson videos/tasks (pause/rewind/fast-forward allowed, must reach the end; AI grades and scores the exercise; ambiguous submissions flagged for human review). Each checkpoint blocks progress to the next stage until passed:
+1. **Program Orientation** — immediately after approval, before any Week 1 content unlocks. Covers overall program rules and regulations, terms and conditions (Section 3), and expectations.
+2. **Specialization Orientation** — at the end of online bootcamp (Week 3), before the applicant can enter their chosen track room. Covers rules and regulations specific to the specialization/track stage.
+3. **Physical Bootcamp Orientation** — before travel/logistics for the physical bootcamp. Covers rules and regulations specific to the physical bootcamp, including safety protocols and conduct expectations (Section 3).
+
+**Gating rule**: under each topic/lesson there is a video and an associated task. The applicant must **finish watching the full video** (pause, rewind, and fast-forward are all allowed, but the player must register full playback completion) before the task becomes available. The task is then AI-assessed and auto-scored (e.g. AI grades short-answer/quiz-style responses against the expected answer/rubric). An applicant must pass the task before the next topic/lesson unlocks. File-based or open-ended submissions that the AI cannot confidently score should be flagged as `needs_review` for a human admin to grade manually.
+
+## 2. Homepage Entry Point
+- Add a call-out button, **not** in the main nav.
+- Placement: top-right of the homepage, directly above/before the "12+ Years of Impact in the Niger Delta" badge.
+- Label: **"Apply for the Summit"**
+- Links to `/apply`.
+
+## 3. Application Page (`/apply`)
+Mobile-first form. Fields:
+- Full Name, Phone Number, Email Address (all required)
+- State of Residence (required)
+- Delivery Address (required — for laptop logistics)
+- Age (required)
+- Gender (required — Male / Female)
+- Education Level (required)
+- Prior Digital/Tech Exposure (required, short text or multiple-choice)
+- Portrait Photo upload (required — image file, used for applicant profile and dashboard)
+- Personal Profile / Bio (required — short written self-introduction so the company knows who the applicant is)
+- CV/Resume upload (required — file upload, PDF/doc)
+- Area of Interest (required — free text or short answer describing what they're interested in pursuing in the future, e.g. career/tech interest area; distinct from the project track chosen later at bootcamp stage)
+- Bank Account Details (required — bank name, account number, account name) — used to pay out the weekly data stipend once a week's task is passed
+- Emergency Contacts (required — at least 2 contacts, each with full name, phone number, and relationship to applicant) — needed for the physical bootcamp, since applicants gather in person
+- Medical Information (required):
+  - Medical Condition Disclosure (free text or "None" if not applicable) — any medical conditions the physical bootcamp team should be aware of
+  - Allergies (free text or "None") — e.g. food or drug allergies, so bootcamp organizers can plan meals/first aid accordingly
+- Sponsorship Type (required) — a choice between "Sponsored" and "Self-Sponsored"
+  - If "Sponsored" is selected, a Sponsorship Code input box appears/drops down, and is then required to submit; validate live against active codes and show the matched sponsor name back to the applicant
+  - If "Self-Sponsored" is selected, no code box appears — this is a normal, non-blocking path since the Summit is open to the public
+- How did you hear about this? (optional)
+
+Note: government/local ID upload was considered and explicitly excluded — not required at registration.
+
+- Terms and Conditions / Privacy Policy Agreement (required) — a checkbox at the very end of the form, above the submit button; applicant cannot submit the application until it is checked. Links to the Terms and Conditions and Privacy Policy pages.
+
+### Terms and Conditions — Required Clauses
+The Terms and Conditions page/document (linked from the checkbox above) must include, at minimum:
+- **Truthful disclosure**: applicant confirms all information and disclosures they have provided (personal details, medical/allergy information, criminal history, etc.) are true and accurate.
+- **Criminal history disclosure**: applicant must disclose whether they are currently under any criminal investigation or have any relevant criminal history.
+- **Conduct commitment**: applicant agrees not to cause harm, distraction, or disruption to the training program or to fellow applicants, and to dedicate their time appropriately to the training.
+- **Dispute resolution clause**: any dispute, claim, or legal proceeding relating to the training or entitlements arising from it must first exhaust arbitration before any court action is instituted. Arbitration must be seated/held in Bayelsa.
+  - Arbitration panel: each party appoints one arbitrator, and the two party-appointed arbitrators jointly appoint a third person to chair the panel (a 3-person tribunal).
+  - Costs: the losing party bears/pays the arbitration costs (and, per the user's intent, the prevailing party's associated costs) as determined by the tribunal.
+- **Safety disclaimer and protocol clause**: the organization does not guarantee the personal safety of applicants during the physical bootcamp, including at the hotel/lodging where they are housed. Applicant agrees to abide by all safety protocols put in place during the physical bootcamp, and agrees they must not leave the lodging/premises at any time without first notifying their supervisor.
+- **Dismissal for violation clause**: the organization reserves the right to dismiss any applicant from the program at any time for violation of these terms and conditions, without any reward, compensation, refund, or entitlement whatsoever owed to the dismissed applicant.
+
+(This is a starting clause list to hand to legal counsel for full drafting — not a substitute for a properly drafted legal document.)
+
+Behavior:
+- Required-field + duplicate (email/phone) validation, including the Terms and Conditions checkbox — submission is blocked until it is checked.
+- File upload validation (accepted formats/size limits) for portrait photo and CV.
+- On submit: create the applicant record, auto-create a lightweight account (Section 6), show confirmation, trigger confirmation email/SMS.
+
+## 4. Application Review (Admin)
+- Admin reviews each application: experience level, payment/sponsorship status.
+- Decision: Approve → unlocks Week 1 online courses for that applicant. Reject → applicant notified.
+
+## 5. Data Model
+- **Applicants**: form fields (including portrait photo URL, bio text, CV file URL, gender, area_of_interest text, bank_name, account_number, account_name, medical_condition text/None, allergies text/None) + status enum (`pending_review`, `approved`, `online_courses`, `online_bootcamp`, `physical_bootcamp`, `completed`, `withdrawn`, `rejected`) + sponsor_code_id (nullable) + cohort_id (nullable) + current_day (1–30) + project_track (nullable until chosen — see Section 5a) + timestamps.
+- **Weekly Data Stipends**: applicant_id, week_number, amount, status (`pending`, `earned`, `paid`, `forfeited`) — a weekly data/airtime stipend released only once the applicant has passed that week's task(s); not paid automatically on a fixed schedule regardless of performance.
+- **Emergency Contacts**: applicant_id, contact_name, phone_number, relationship_to_applicant — minimum 2 required per applicant, collected at registration for physical bootcamp safety.
+- **Cohorts**: name/number, state (for the physical bootcamp/summit leg), start_date, end_date, status (`planned`, `active`, `completed`).
+- **Sponsor Codes**: individually generated, single-use codes — each sponsor batch produces one distinct code per funded slot (e.g. a sponsor funding 5 people gets 5 unique codes, not 1 shared code with a counter). Fields: code string, sponsor_batch_id, sponsor name, redeemed boolean, redeemed_by_applicant_id (nullable), active boolean.
+- **Modules/Lessons/Tasks**: week number, title, description, content placeholder (video URL field, left empty until content is ready), downloadable course materials (file upload field(s) — PDF/slides/docs, left empty until content is ready), associated task (submission type: text/file/link), pass/fail or scored grading field, video_completed boolean per applicant (tracks whether they've watched the video to completion — required before the task unlocks; pause/rewind/fast-forward allowed).
+- **Orientation Checkpoints**: checkpoint_type (`program`, `specialization`, `physical_bootcamp`), video URL, associated AI-graded exercise, applicant_id, video_completed boolean, task status (`submitted`, `passed`, `failed`, `needs_review`) — must be passed before the corresponding next stage (Week 1 content, track room entry, physical bootcamp logistics) unlocks.
+- **Task Submissions**: applicant_id, task_id, submission content, status (`submitted`, `passed`, `failed`, `needs_review`), score, graded_by (`ai`, `admin`) — AI auto-grades and scores submissions where possible; ambiguous/file-based submissions are flagged `needs_review` for manual admin grading. Passing a topic's task is required to unlock the next topic/lesson.
+- **Lesson Comments**: applicant_id, lesson_id, comment text, timestamp — a comment section under each individual lesson/topic so admins can gauge engagement.
+- **Lesson Ratings**: applicant_id, lesson_id, rating value (e.g. 1–5 stars), optional feedback text — one rating per applicant per lesson.
+- **Mentors**: name, expertise area/track, assigned applicants (many-to-many for physical bootcamp phase, matched by shared track).
+- **Live Sessions**: track_id, mentor_id, scheduled date/time, title/topic, video call link (platform-hosted), status (`scheduled`, `live`, `completed`, `cancelled`) — mentor creates/publishes these; applicants in that track room see them on their dashboard and can join at the scheduled time.
+- **Assessments**: applicant_id, mentor_id, product description/submission, score/notes, outcome (`grant`, `award`, `commendation`, `investment_profit_share`, `none`).
+
+## 5a. Curriculum Model: Shared Learning, Track-Based Projects
+- All applicants go through the **same shared curriculum** during the online course weeks and online bootcamp week — no track selection at registration.
+- Specialization happens at the **project stage**: before/entering the physical bootcamp, each applicant chooses one **project track** (e.g. AI Tools & Prompting, Web/App Development, Data & Analytics, Content & Digital Marketing — exact list configurable by admin).
+- The chosen project_track drives:
+  - **Mentor matching**: applicant is assigned a mentor whose expertise area matches their track.
+  - **Final project category**: used for Grand Finale project presentations/awards groupings.
+  - **Track room placement**: once selected, the applicant leaves the general/shared bootcamp space and is moved into a dedicated track-specific bootcamp room/group with other applicants who chose the same track — this is a real space change (e.g. a track-specific community/chat sub-space and/or bootcamp group assignment), not just a background data tag.
+- Build track selection as a simple field/step (dropdown or selection screen) on the applicant dashboard, unlocked once they reach the end of online bootcamp / start of physical bootcamp phase. Admin can manage the list of available tracks.
+- Selection should feel like a one-way move for the bootcamp phase: after choosing, the applicant's dashboard reflects their new track room, not the general room.
+- **Inside each track room**, the format mirrors the earlier online weeks but narrowed to that specialty:
+  - A welcome video introducing the applicant to that specific track's bootcamp.
+  - Track-specific video lessons with associated tasks (same watch → task → pass-to-continue pattern as Sections 5/5a, but content is now specialty-specific rather than general).
+  - A **live conversation / live session space** with the track's assigned mentor — scheduled live video calls, not an always-open chat: the mentor sets/publishes the date and time for each live call, and applicants in that track room join at that scheduled time. Hosted directly on the platform (not a third-party tool).
+  - Track-specific videos also have their own comment section, same pattern as the general lesson videos (Section 5), so applicants can comment under each track video.
+
+## 6. Applicant Dashboard (created automatically post-registration)
+- Auto-created lightweight account (email or phone), login via SMS one-time code (password fallback). Shares the site's auth system but is a distinct role from paid MEMBERSHIP accounts.
+- Dashboard shows:
+  - Current phase and day (e.g. "Day 12 of 30 — Online Courses")
+  - Application/review status
+  - Course modules for the current week, with lesson completion and task pass/fail status
+  - Under each lesson/topic: downloadable course materials, a comment section (applicant can post comments), and a feedback rating (e.g. 1–5 stars) so admins can gauge engagement and satisfaction per topic
+  - Once in physical bootcamp: assigned mentor's name/contact, bootcamp location/schedule
+  - At project/physical bootcamp stage: a visible note on possible outcomes for standout projects (grant, award, commendation, or direct company investment with profit share) — shown as an incentive while applicants are still building, not only revealed after judging
+  - During the physical bootcamp week specifically, the dashboard shows a bootcamp activity view: the day's schedule (current/next session), project task/milestone status, assigned mentor's contact info, the live session schedule (Section 5a), and a live announcements/activity feed for real-time admin updates (e.g. room changes, delays)
+  - Final outcome once assessed (grant/award/commendation/investment or profit share/none), post-Summit
+  - Editable contact/delivery info (locked once cohort logistics are finalized)
+
+**Post-completion access**: once an applicant completes the program (post-Grand Finale), their applicant dashboard access ends — there is no ongoing dashboard for graduates. Their digital certificate and final project/outcome record remain permanently retrievable (e.g. via a certificate lookup/download link sent by email, not a live dashboard). After completion, their only ongoing touchpoints are: (1) the **Alumni Chat Room** — a separate, permanent community space open only to applicants who completed the program (distinct from the in-program Community Chat Room, Section 12), offered as a courtesy community space rather than an ongoing service obligation, and (2) email communication with Goldcoast Technologies Hub (the company — not the foundation), so as not to extend the foundation's ongoing obligations to graduates.
+
+**Final feedback requirement (gates final stipend payment)**: on the last day of the physical bootcamp, before the final week's data stipend is released, the applicant must submit feedback on the training — both a written feedback form and a short video feedback upload. Submitting this feedback (written and video) is what unlocks release of their final allowance payment; it is a hard gate, not optional. Data model addition: **Final Feedback** — applicant_id, written_feedback text, video_upload URL, submitted_at, and this record's existence/completion is a precondition on the final Weekly Data Stipend's status moving to `paid`.
+
+**Photos during physical bootcamp**: applicants are free to take their own photos during the physical bootcamp. The company also has a standby photographer taking photos, which are posted into each track's specialization chat room (not the general community chat) for applicants to view/download from there. Graduates can also visit the main company website afterward for news, content, and downloadable photos — no login required for that.
+
+**What graduates take away**: certificate (self-printed, permanently downloadable via email link) and, if sponsored, the laptop they were provided. No further platform obligation from the company beyond the alumni chat room and email contact.
+
+## 7. Admin Dashboard (extend the existing admin panel — do not build a new one)
+The admin dashboard must give admins management control over every feature in this spec. That includes, at minimum:
+- Applicants table: filter/search by state, sponsor, cohort, phase/status, project track; view full applicant profile (portrait, bio, CV, gender, area of interest, emergency contacts, medical/allergy disclosures, bank details).
+- Application review queue (approve/reject).
+- Cohort management: create/edit cohorts, assign applicants (manually or by state-match).
+- Course/module management: create/edit weeks, lessons, tasks, and downloadable course materials (structure only — content added later); manage per-lesson comment sections and feedback ratings (view, moderate/delete comments).
+- Orientation checkpoint management: create/edit the video + AI-graded exercise for each of the three checkpoints (Program, Specialization, Physical Bootcamp); review/override AI grading results flagged `needs_review`.
+- Track management: create/edit/deactivate project tracks (the configurable list applicants choose from at project stage); manage track room assignment and rosters.
+- Task submission review/grading queue: covers all AI-graded tasks (lesson tasks and orientation exercises) flagged `needs_review` for manual grading.
+- Live session management: mentors (or admins on their behalf) create/edit/cancel scheduled live calls per track room; admins can view all scheduled sessions across tracks.
+- Mentor management: add mentors, assign to applicants/tracks/cohorts for the physical bootcamp phase.
+- Weekly Data Stipend management: view stipend status per applicant per week (`pending`/`earned`/`paid`/`forfeited`), trigger/confirm payout, and see sponsorship-type eligibility (sponsored only) reflected automatically.
+- Final Feedback review: view submitted written + video feedback per applicant; confirm the gate before releasing the final stipend payment.
+- Assessment/outcomes entry: record grants, awards, commendations, or investment/profit-share outcomes per applicant; flag applicants as "outstanding" (triggers physical certificate).
+- Certificate management: view/reissue digital certificates; manage the outstanding-performer flag and physical certificate printing list for the Grand Finale.
+- Sponsor code management: generate a batch of N unique single-use codes per sponsor (N = funded slot count), export/share codes with the sponsor, view live redeemed/remaining counts per batch, deactivate unused codes, auto-flag a batch at ~90% redeemed.
+- Community Chat Room moderation: delete messages, mute/remove users, view membership (Section 12).
+- Alumni Chat Room moderation: same moderation controls as above, for the separate post-completion alumni space.
+- Bootcamp activity/announcements: admins can post live announcements/updates to the physical-bootcamp-week dashboard feed.
+- Photo management: upload/manage standby-photographer photos and route them to the correct track-specific chat room.
+- CSV/Excel export of applicant data.
+
+## 8. Notifications
+- Email/SMS on: application confirmation, approval/rejection, phase transitions (e.g. "you've unlocked Week 3"), cohort/mentor assignment, final outcome.
+- Admin alert when a sponsor code nears its slot limit.
+
+## 8a. Navigation Rules
+- Every page in the applicant journey has clear forward and backward navigation controls.
+- Applicants can always navigate **backward** to review anything they've already completed (past lessons, past orientation videos, past tasks, etc.).
+- Applicants can **never navigate forward** past their current progress point — any page/stage ahead of where they currently are (uncompleted lesson, unpassed task, locked orientation checkpoint, unopened track room, etc.) is inaccessible until the gating requirement at their current stage is completed and passed. This applies uniformly across the whole journey — general lessons, the three orientation checkpoints (Section 1), and track-room content alike.
+- Locked/future pages should be visually indicated as locked (not simply hidden), so applicants can see the shape of the full journey ahead without being able to jump into it early.
+
+## 8b. AI Support Chatbot
+- An AI chatbot is available throughout the entire applicant journey, from registration through program completion, to answer questions and assist students in real time.
+- The chatbot handles routine/common questions itself (e.g. how to submit a task, when the next live session is, how the stipend works, navigation help).
+- Only issues genuinely requiring human judgment or intervention (e.g. disputes, technical account issues the bot can't resolve, sensitive personal circumstances) are escalated/referred to a human admin — the bot should not hand off routine queries.
+- Chat history should be viewable by admins for quality/escalation review.
+
+## 9. Non-Functional Requirements
+- Mobile-first, low-bandwidth friendly for the online phases.
+- Same hosting/domain as the main site — no subdomain, no second deployment.
+- Handle application spikes around sponsor announcements without degradation.
+- Applicant data access restricted to authenticated admin roles.
+
+## Out of Scope for This Build
+- Actual course video/content population (structure only — content added later by admin).
+- Online payment collection (self-pay track) — future phase.
+- Sponsor-facing login portal — future phase.
+- Certification issuance beyond the recorded outcome field — future phase.
+
+## 10. Sponsorship Tiers & Benefits
+- **Applicants** field: `sponsorship_type` (`sponsored`, `self_sponsored`).
+- **Sponsored**: laptop provided; accommodation/food covered during the physical bootcamp week; eligible for the weekly data stipend (Section 5, Weekly Data Stipends).
+- **Self-sponsored**: no laptop; applicant arranges/covers their own accommodation and food during the physical bootcamp week; **not eligible for the weekly data stipend**. They still get full access to learning content and a certificate of completion — sponsorship tier affects logistics/financial benefits only, not learning access.
+
+## 11. Certificates
+- Every applicant who completes the program gets a **digital certificate of completion**, generated on the platform (e.g. PDF, applicant downloads/prints it themselves from their dashboard).
+- Admins can flag specific applicants as **"outstanding"** (top performers). Outstanding applicants additionally get a **physical certificate**, printed by the Hub and handed to them on stage at the Grand Finale Summit by top officials/sponsors.
+- Data model: `Certificates` — applicant_id, type (`digital`, `physical`), outstanding flag, issue_date, download_url.
+
+## 12. Community Chat Room
+- Built into the platform itself (not a third-party app like Telegram/WhatsApp).
+- A **"Join Community"** button appears on the applicant dashboard, visible only to registered applicants.
+- Clicking it adds the applicant to the community automatically — no separate approval step.
+- Structure: **one single shared chat room** for all applicants across every cohort/state (not split by cohort).
+- Admin moderation: admins can delete messages and mute/remove users from the room.
+- Data model: `CommunityMessages` — applicant_id, message content, timestamp, deleted flag; `CommunityMembers` — applicant_id, joined_at, muted flag.
