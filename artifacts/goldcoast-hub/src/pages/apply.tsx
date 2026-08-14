@@ -439,6 +439,9 @@ export default function Apply() {
         {/* Bank details */}
         <div className={sectionCls}>
           {sectionTitle("3", "Bank Details (for stipends)")}
+          <p className="text-sm text-muted-foreground -mt-2 mb-4">
+            Weekly data stipends are paid to <span className="font-medium text-foreground">sponsored applicants only</span>. Self-sponsored applicants are not eligible for stipends, but we still collect these details in case your sponsorship status changes.
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="bankName">Bank name *</Label>
