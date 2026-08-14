@@ -5,6 +5,357 @@
  * Goldcoast Technologies Hub API
  * OpenAPI spec version: 0.1.0
  */
+export interface UploadUrlRequest {
+  /** @minLength 1 */
+  name: string;
+  /** @minimum 1 */
+  size: number;
+  /** @minLength 1 */
+  contentType: string;
+}
+
+export interface UploadUrlResponse {
+  uploadURL: string;
+  objectPath: string;
+  metadata?: UploadUrlRequest;
+}
+
+export interface ErrorEnvelope {
+  error: string;
+}
+
+export interface SponsorCodeValidateInput {
+  /** @minLength 1 */
+  code: string;
+}
+
+export interface SponsorCodeValidation {
+  valid: boolean;
+  /** @nullable */
+  sponsorName?: string | null;
+  /** @nullable */
+  message?: string | null;
+}
+
+export interface EmergencyContactInput {
+  /** @minLength 1 */
+  name: string;
+  /** @minLength 1 */
+  relationship: string;
+  /** @minLength 5 */
+  phone: string;
+}
+
+export interface EmergencyContact {
+  id: number;
+  name: string;
+  relationship: string;
+  phone: string;
+}
+
+export type SummitApplicationInputGender = typeof SummitApplicationInputGender[keyof typeof SummitApplicationInputGender];
+
+
+export const SummitApplicationInputGender = {
+  male: 'male',
+  female: 'female',
+  other: 'other',
+} as const;
+
+export type SummitApplicationInputTechExposure = typeof SummitApplicationInputTechExposure[keyof typeof SummitApplicationInputTechExposure];
+
+
+export const SummitApplicationInputTechExposure = {
+  none: 'none',
+  beginner: 'beginner',
+  intermediate: 'intermediate',
+  advanced: 'advanced',
+} as const;
+
+export type SummitApplicationInputSponsorshipType = typeof SummitApplicationInputSponsorshipType[keyof typeof SummitApplicationInputSponsorshipType];
+
+
+export const SummitApplicationInputSponsorshipType = {
+  sponsored: 'sponsored',
+  self_sponsored: 'self_sponsored',
+} as const;
+
+export interface SummitApplicationInput {
+  /** @minLength 1 */
+  firstName: string;
+  /** @minLength 1 */
+  lastName: string;
+  email: string;
+  /** @minLength 5 */
+  phone: string;
+  /** @minLength 8 */
+  password: string;
+  /** @minLength 1 */
+  state: string;
+  /** @minLength 1 */
+  deliveryAddress: string;
+  /**
+     * @minimum 10
+     * @maximum 100
+     */
+  age: number;
+  gender: SummitApplicationInputGender;
+  /** @minLength 1 */
+  educationLevel: string;
+  techExposure: SummitApplicationInputTechExposure;
+  /** @minLength 1 */
+  portraitPath: string;
+  /** @minLength 1 */
+  bio: string;
+  /** @minLength 1 */
+  cvPath: string;
+  /** @minLength 1 */
+  areaOfInterest: string;
+  /** @minLength 1 */
+  bankName: string;
+  /** @minLength 1 */
+  bankAccountName: string;
+  /** @minLength 6 */
+  bankAccountNumber: string;
+  /** @minItems 2 */
+  emergencyContacts: EmergencyContactInput[];
+  medicalCondition?: string;
+  allergies?: string;
+  sponsorshipType: SummitApplicationInputSponsorshipType;
+  sponsorCode?: string;
+  howDidYouHear?: string;
+  acceptedTerms: boolean;
+}
+
+export interface SummitApplicationResult {
+  applicantId: number;
+  status: string;
+  message: string;
+}
+
+export type SummitApplicationStatusStatus = typeof SummitApplicationStatusStatus[keyof typeof SummitApplicationStatusStatus];
+
+
+export const SummitApplicationStatusStatus = {
+  pending_review: 'pending_review',
+  approved: 'approved',
+  active: 'active',
+  completed: 'completed',
+  dismissed: 'dismissed',
+  rejected: 'rejected',
+} as const;
+
+export type SummitApplicationStatusSponsorshipType = typeof SummitApplicationStatusSponsorshipType[keyof typeof SummitApplicationStatusSponsorshipType];
+
+
+export const SummitApplicationStatusSponsorshipType = {
+  sponsored: 'sponsored',
+  self_sponsored: 'self_sponsored',
+} as const;
+
+export interface SummitApplicationStatus {
+  applicantId: number;
+  firstName: string;
+  lastName: string;
+  status: SummitApplicationStatusStatus;
+  sponsorshipType: SummitApplicationStatusSponsorshipType;
+  /** @nullable */
+  sponsorName?: string | null;
+  /** @nullable */
+  cohortName?: string | null;
+  /** @nullable */
+  reviewNote?: string | null;
+  submittedAt: string;
+}
+
+export type ApplicantRecordSponsorshipType = typeof ApplicantRecordSponsorshipType[keyof typeof ApplicantRecordSponsorshipType];
+
+
+export const ApplicantRecordSponsorshipType = {
+  sponsored: 'sponsored',
+  self_sponsored: 'self_sponsored',
+} as const;
+
+export type ApplicantRecordStatus = typeof ApplicantRecordStatus[keyof typeof ApplicantRecordStatus];
+
+
+export const ApplicantRecordStatus = {
+  pending_review: 'pending_review',
+  approved: 'approved',
+  active: 'active',
+  completed: 'completed',
+  dismissed: 'dismissed',
+  rejected: 'rejected',
+} as const;
+
+export interface ApplicantRecord {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  state: string;
+  age: number;
+  gender: string;
+  areaOfInterest: string;
+  sponsorshipType: ApplicantRecordSponsorshipType;
+  /** @nullable */
+  sponsorName?: string | null;
+  /** @nullable */
+  cohortId?: number | null;
+  /** @nullable */
+  cohortName?: string | null;
+  status: ApplicantRecordStatus;
+  createdAt: string;
+}
+
+export type ApplicantDetail = ApplicantRecord & ({
+  deliveryAddress: string;
+  educationLevel: string;
+  techExposure: string;
+  portraitPath: string;
+  bio: string;
+  cvPath: string;
+  bankName: string;
+  bankAccountName: string;
+  bankAccountNumber: string;
+  medicalCondition: string;
+  allergies: string;
+  /** @nullable */
+  howDidYouHear?: string | null;
+  /** @nullable */
+  reviewNote?: string | null;
+  /** @nullable */
+  sponsorCode?: string | null;
+  emergencyContacts: EmergencyContact[];
+});
+
+export type ApplicantStatusUpdateStatus = typeof ApplicantStatusUpdateStatus[keyof typeof ApplicantStatusUpdateStatus];
+
+
+export const ApplicantStatusUpdateStatus = {
+  pending_review: 'pending_review',
+  approved: 'approved',
+  active: 'active',
+  completed: 'completed',
+  dismissed: 'dismissed',
+  rejected: 'rejected',
+} as const;
+
+export interface ApplicantStatusUpdate {
+  status: ApplicantStatusUpdateStatus;
+  reviewNote?: string;
+}
+
+export interface ApplicantCohortUpdate {
+  /** @nullable */
+  cohortId: number | null;
+}
+
+export type CohortStatus = typeof CohortStatus[keyof typeof CohortStatus];
+
+
+export const CohortStatus = {
+  draft: 'draft',
+  open: 'open',
+  in_progress: 'in_progress',
+  completed: 'completed',
+  archived: 'archived',
+} as const;
+
+export interface Cohort {
+  id: number;
+  name: string;
+  state: string;
+  /** @nullable */
+  startDate?: string | null;
+  /** @nullable */
+  endDate?: string | null;
+  status: CohortStatus;
+  applicantCount: number;
+}
+
+export type CohortInputStatus = typeof CohortInputStatus[keyof typeof CohortInputStatus];
+
+
+export const CohortInputStatus = {
+  draft: 'draft',
+  open: 'open',
+  in_progress: 'in_progress',
+  completed: 'completed',
+  archived: 'archived',
+} as const;
+
+export interface CohortInput {
+  /** @minLength 1 */
+  name: string;
+  /** @minLength 1 */
+  state: string;
+  startDate?: string;
+  endDate?: string;
+  status?: CohortInputStatus;
+}
+
+export type CohortUpdateStatus = typeof CohortUpdateStatus[keyof typeof CohortUpdateStatus];
+
+
+export const CohortUpdateStatus = {
+  draft: 'draft',
+  open: 'open',
+  in_progress: 'in_progress',
+  completed: 'completed',
+  archived: 'archived',
+} as const;
+
+export interface CohortUpdate {
+  /** @minLength 1 */
+  name?: string;
+  /** @minLength 1 */
+  state?: string;
+  startDate?: string;
+  endDate?: string;
+  status?: CohortUpdateStatus;
+}
+
+export interface SponsorBatch {
+  id: number;
+  sponsorName: string;
+  codeCount: number;
+  redeemedCount: number;
+  remainingCount: number;
+  active: boolean;
+  /** True when ~90% or more of the batch has been redeemed. */
+  nearlyExhausted: boolean;
+  createdAt: string;
+}
+
+export interface SponsorBatchInput {
+  /** @minLength 1 */
+  sponsorName: string;
+  /**
+     * @minimum 1
+     * @maximum 1000
+     */
+  codeCount: number;
+}
+
+export interface SponsorBatchUpdate {
+  active: boolean;
+}
+
+export interface SponsorCode {
+  id: number;
+  code: string;
+  active: boolean;
+  redeemed: boolean;
+  /** @nullable */
+  redeemedByApplicantId?: number | null;
+  /** @nullable */
+  redeemedByName?: string | null;
+  /** @nullable */
+  redeemedAt?: string | null;
+}
+
 export interface HealthStatus {
   status: string;
 }
@@ -57,6 +408,7 @@ export type UserRole = typeof UserRole[keyof typeof UserRole];
 
 export const UserRole = {
   member: 'member',
+  applicant: 'applicant',
   admin: 'admin',
 } as const;
 
@@ -447,5 +799,25 @@ export const ListMembersStatus = {
   active: 'active',
   suspended: 'suspended',
   expired: 'expired',
+} as const;
+
+export type ListSummitApplicantsParams = {
+q?: string;
+state?: string;
+status?: ListSummitApplicantsStatus;
+sponsorBatchId?: number;
+cohortId?: number;
+};
+
+export type ListSummitApplicantsStatus = typeof ListSummitApplicantsStatus[keyof typeof ListSummitApplicantsStatus];
+
+
+export const ListSummitApplicantsStatus = {
+  pending_review: 'pending_review',
+  approved: 'approved',
+  active: 'active',
+  completed: 'completed',
+  dismissed: 'dismissed',
+  rejected: 'rejected',
 } as const;
 

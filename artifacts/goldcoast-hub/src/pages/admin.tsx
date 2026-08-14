@@ -1,6 +1,7 @@
 import { useGetCurrentUser, useGetAdminStats, useListMembers, useUpdateMemberStatus, useListAllPayments, useListNewsletterSubscribers } from "@workspace/api-client-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, CreditCard, Mail, Settings, Activity, FileText, Download } from "lucide-react";
+import { Users, CreditCard, Mail, Settings, Activity, FileText, Download, ClipboardList, Ticket, Layers } from "lucide-react";
+import { SummitApplicantsTab, SponsorCodesTab, CohortsTab } from "@/components/admin-summit";
 import { useLocation } from "wouter";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
@@ -39,6 +40,9 @@ export default function Admin() {
             <TabsTrigger value="payments" className="gap-2 whitespace-nowrap"><CreditCard className="w-4 h-4" /> Payments</TabsTrigger>
             <TabsTrigger value="newsletter" className="gap-2 whitespace-nowrap"><Mail className="w-4 h-4" /> Newsletter</TabsTrigger>
             <TabsTrigger value="content" className="gap-2 whitespace-nowrap"><FileText className="w-4 h-4" /> Content Mgt</TabsTrigger>
+            <TabsTrigger value="applications" className="gap-2 whitespace-nowrap"><ClipboardList className="w-4 h-4" /> Summit Applications</TabsTrigger>
+            <TabsTrigger value="sponsor-codes" className="gap-2 whitespace-nowrap"><Ticket className="w-4 h-4" /> Sponsor Codes</TabsTrigger>
+            <TabsTrigger value="cohorts" className="gap-2 whitespace-nowrap"><Layers className="w-4 h-4" /> Cohorts</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview">
@@ -63,6 +67,18 @@ export default function Admin() {
               <p>Content Management (News, Partners, Products) connects here.</p>
               <p className="text-sm mt-2">API endpoints exist, build forms similarly to Contact.</p>
             </div>
+          </TabsContent>
+
+          <TabsContent value="applications">
+            <SummitApplicantsTab />
+          </TabsContent>
+
+          <TabsContent value="sponsor-codes">
+            <SponsorCodesTab />
+          </TabsContent>
+
+          <TabsContent value="cohorts">
+            <CohortsTab />
           </TabsContent>
         </Tabs>
       </div>

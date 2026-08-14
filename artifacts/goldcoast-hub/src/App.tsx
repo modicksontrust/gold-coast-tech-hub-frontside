@@ -26,6 +26,9 @@ import Register from './pages/register';
 import Verify from './pages/verify';
 import Dashboard from './pages/dashboard';
 import Admin from './pages/admin';
+import Apply from './pages/apply';
+import Terms from './pages/terms';
+import ApplicationStatus from './pages/application-status';
 
 const queryClient = new QueryClient();
 
@@ -46,6 +49,9 @@ function Router() {
           <Route path="/login" component={Login} />
           <Route path="/register" component={Register} />
           <Route path="/verify" component={Verify} />
+          <Route path="/apply" component={Apply} />
+          <Route path="/terms" component={Terms} />
+          <Route path="/application-status" component={ApplicationStatus} />
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/admin" component={Admin} />
           <Route component={NotFound} />

@@ -57,7 +57,7 @@ export const VerifyEmailResponse = zod.object({
   "name": zod.string(),
   "email": zod.string(),
   "phone": zod.string(),
-  "role": zod.enum(['member', 'admin']),
+  "role": zod.enum(['member', 'applicant', 'admin']),
   "emailVerified": zod.boolean(),
   "createdAt": zod.string()
 })
@@ -79,7 +79,7 @@ export const LoginResponse = zod.object({
   "name": zod.string(),
   "email": zod.string(),
   "phone": zod.string(),
-  "role": zod.enum(['member', 'admin']),
+  "role": zod.enum(['member', 'applicant', 'admin']),
   "emailVerified": zod.boolean(),
   "createdAt": zod.string()
 })
@@ -101,7 +101,7 @@ export const GetCurrentUserResponse = zod.object({
   "name": zod.string(),
   "email": zod.string(),
   "phone": zod.string(),
-  "role": zod.enum(['member', 'admin']),
+  "role": zod.enum(['member', 'applicant', 'admin']),
   "emailVerified": zod.boolean(),
   "createdAt": zod.string()
 })
@@ -125,7 +125,7 @@ export const UpdateProfileResponse = zod.object({
   "name": zod.string(),
   "email": zod.string(),
   "phone": zod.string(),
-  "role": zod.enum(['member', 'admin']),
+  "role": zod.enum(['member', 'applicant', 'admin']),
   "emailVerified": zod.boolean(),
   "createdAt": zod.string()
 })
@@ -703,5 +703,451 @@ export const UpdateAboutContentResponse = zod.object({
   "title": zod.string(),
   "body": zod.string()
 })
+
+
+/**
+ * @summary Live-validate a sponsor code
+ */
+
+
+
+export const ValidateSponsorCodeBody = zod.object({
+  "code": zod.string().min(1)
+})
+
+export const ValidateSponsorCodeResponse = zod.object({
+  "valid": zod.boolean(),
+  "sponsorName": zod.string().nullish(),
+  "message": zod.string().nullish()
+})
+
+
+/**
+ * @summary Submit a Summit application (creates applicant + applicant account)
+ */
+
+
+export const submitSummitApplicationBodyPhoneMin = 5;
+
+export const submitSummitApplicationBodyPasswordMin = 8;
+
+
+
+export const submitSummitApplicationBodyAgeMin = 10;
+export const submitSummitApplicationBodyAgeMax = 100;
+
+
+
+
+
+
+
+
+export const submitSummitApplicationBodyBankAccountNumberMin = 6;
+
+
+
+export const submitSummitApplicationBodyEmergencyContactsItemPhoneMin = 5;
+
+export const submitSummitApplicationBodyEmergencyContactsMin = 2;
+
+
+
+export const SubmitSummitApplicationBody = zod.object({
+  "firstName": zod.string().min(1),
+  "lastName": zod.string().min(1),
+  "email": zod.email(),
+  "phone": zod.string().min(submitSummitApplicationBodyPhoneMin),
+  "password": zod.string().min(submitSummitApplicationBodyPasswordMin),
+  "state": zod.string().min(1),
+  "deliveryAddress": zod.string().min(1),
+  "age": zod.int().min(submitSummitApplicationBodyAgeMin).max(submitSummitApplicationBodyAgeMax),
+  "gender": zod.enum(['male', 'female', 'other']),
+  "educationLevel": zod.string().min(1),
+  "techExposure": zod.enum(['none', 'beginner', 'intermediate', 'advanced']),
+  "portraitPath": zod.string().min(1),
+  "bio": zod.string().min(1),
+  "cvPath": zod.string().min(1),
+  "areaOfInterest": zod.string().min(1),
+  "bankName": zod.string().min(1),
+  "bankAccountName": zod.string().min(1),
+  "bankAccountNumber": zod.string().min(submitSummitApplicationBodyBankAccountNumberMin),
+  "emergencyContacts": zod.array(zod.object({
+  "name": zod.string().min(1),
+  "relationship": zod.string().min(1),
+  "phone": zod.string().min(submitSummitApplicationBodyEmergencyContactsItemPhoneMin)
+})).min(submitSummitApplicationBodyEmergencyContactsMin),
+  "medicalCondition": zod.string().optional(),
+  "allergies": zod.string().optional(),
+  "sponsorshipType": zod.enum(['sponsored', 'self_sponsored']),
+  "sponsorCode": zod.string().optional(),
+  "howDidYouHear": zod.string().optional(),
+  "acceptedTerms": zod.boolean()
+})
+
+export const SubmitSummitApplicationResponse = zod.object({
+  "applicantId": zod.int(),
+  "status": zod.string(),
+  "message": zod.string()
+})
+
+
+/**
+ * @summary Get the logged-in applicant's application status
+ */
+export const GetMySummitApplicationResponse = zod.object({
+  "applicantId": zod.int(),
+  "firstName": zod.string(),
+  "lastName": zod.string(),
+  "status": zod.enum(['pending_review', 'approved', 'active', 'completed', 'dismissed', 'rejected']),
+  "sponsorshipType": zod.enum(['sponsored', 'self_sponsored']),
+  "sponsorName": zod.string().nullish(),
+  "cohortName": zod.string().nullish(),
+  "reviewNote": zod.string().nullish(),
+  "submittedAt": zod.string()
+})
+
+
+/**
+ * @summary List/filter Summit applicants
+ */
+export const ListSummitApplicantsQueryParams = zod.object({
+  "q": zod.coerce.string().optional(),
+  "state": zod.coerce.string().optional(),
+  "status": zod.enum(['pending_review', 'approved', 'active', 'completed', 'dismissed', 'rejected']).optional(),
+  "sponsorBatchId": zod.coerce.number().int().optional(),
+  "cohortId": zod.coerce.number().int().optional()
+})
+
+export const ListSummitApplicantsResponseItem = zod.object({
+  "id": zod.int(),
+  "firstName": zod.string(),
+  "lastName": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string(),
+  "state": zod.string(),
+  "age": zod.int(),
+  "gender": zod.string(),
+  "areaOfInterest": zod.string(),
+  "sponsorshipType": zod.enum(['sponsored', 'self_sponsored']),
+  "sponsorName": zod.string().nullish(),
+  "cohortId": zod.int().nullish(),
+  "cohortName": zod.string().nullish(),
+  "status": zod.enum(['pending_review', 'approved', 'active', 'completed', 'dismissed', 'rejected']),
+  "createdAt": zod.string()
+})
+export const ListSummitApplicantsResponse = zod.array(ListSummitApplicantsResponseItem)
+
+
+/**
+ * @summary Full applicant profile for review
+ */
+export const GetSummitApplicantParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const GetSummitApplicantResponse = zod.object({
+  "id": zod.int(),
+  "firstName": zod.string(),
+  "lastName": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string(),
+  "state": zod.string(),
+  "age": zod.int(),
+  "gender": zod.string(),
+  "areaOfInterest": zod.string(),
+  "sponsorshipType": zod.enum(['sponsored', 'self_sponsored']),
+  "sponsorName": zod.string().nullish(),
+  "cohortId": zod.int().nullish(),
+  "cohortName": zod.string().nullish(),
+  "status": zod.enum(['pending_review', 'approved', 'active', 'completed', 'dismissed', 'rejected']),
+  "createdAt": zod.string()
+}).and(zod.object({
+  "deliveryAddress": zod.string(),
+  "educationLevel": zod.string(),
+  "techExposure": zod.string(),
+  "portraitPath": zod.string(),
+  "bio": zod.string(),
+  "cvPath": zod.string(),
+  "bankName": zod.string(),
+  "bankAccountName": zod.string(),
+  "bankAccountNumber": zod.string(),
+  "medicalCondition": zod.string(),
+  "allergies": zod.string(),
+  "howDidYouHear": zod.string().nullish(),
+  "reviewNote": zod.string().nullish(),
+  "sponsorCode": zod.string().nullish(),
+  "emergencyContacts": zod.array(zod.object({
+  "id": zod.int(),
+  "name": zod.string(),
+  "relationship": zod.string(),
+  "phone": zod.string()
+}))
+}))
+
+
+/**
+ * @summary Approve/reject or otherwise update an applicant's status
+ */
+export const UpdateApplicantStatusParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const UpdateApplicantStatusBody = zod.object({
+  "status": zod.enum(['pending_review', 'approved', 'active', 'completed', 'dismissed', 'rejected']),
+  "reviewNote": zod.string().optional()
+})
+
+export const UpdateApplicantStatusResponse = zod.object({
+  "id": zod.int(),
+  "firstName": zod.string(),
+  "lastName": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string(),
+  "state": zod.string(),
+  "age": zod.int(),
+  "gender": zod.string(),
+  "areaOfInterest": zod.string(),
+  "sponsorshipType": zod.enum(['sponsored', 'self_sponsored']),
+  "sponsorName": zod.string().nullish(),
+  "cohortId": zod.int().nullish(),
+  "cohortName": zod.string().nullish(),
+  "status": zod.enum(['pending_review', 'approved', 'active', 'completed', 'dismissed', 'rejected']),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Assign or clear an applicant's cohort
+ */
+export const AssignApplicantCohortParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const AssignApplicantCohortBody = zod.object({
+  "cohortId": zod.int().nullable()
+})
+
+export const AssignApplicantCohortResponse = zod.object({
+  "id": zod.int(),
+  "firstName": zod.string(),
+  "lastName": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string(),
+  "state": zod.string(),
+  "age": zod.int(),
+  "gender": zod.string(),
+  "areaOfInterest": zod.string(),
+  "sponsorshipType": zod.enum(['sponsored', 'self_sponsored']),
+  "sponsorName": zod.string().nullish(),
+  "cohortId": zod.int().nullish(),
+  "cohortName": zod.string().nullish(),
+  "status": zod.enum(['pending_review', 'approved', 'active', 'completed', 'dismissed', 'rejected']),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary List cohorts
+ */
+export const ListCohortsResponseItem = zod.object({
+  "id": zod.int(),
+  "name": zod.string(),
+  "state": zod.string(),
+  "startDate": zod.string().nullish(),
+  "endDate": zod.string().nullish(),
+  "status": zod.enum(['draft', 'open', 'in_progress', 'completed', 'archived']),
+  "applicantCount": zod.int()
+})
+export const ListCohortsResponse = zod.array(ListCohortsResponseItem)
+
+
+/**
+ * @summary Create a cohort
+ */
+
+
+
+
+export const CreateCohortBody = zod.object({
+  "name": zod.string().min(1),
+  "state": zod.string().min(1),
+  "startDate": zod.string().optional(),
+  "endDate": zod.string().optional(),
+  "status": zod.enum(['draft', 'open', 'in_progress', 'completed', 'archived']).optional()
+})
+
+export const CreateCohortResponse = zod.object({
+  "id": zod.int(),
+  "name": zod.string(),
+  "state": zod.string(),
+  "startDate": zod.string().nullish(),
+  "endDate": zod.string().nullish(),
+  "status": zod.enum(['draft', 'open', 'in_progress', 'completed', 'archived']),
+  "applicantCount": zod.int()
+})
+
+
+/**
+ * @summary Edit a cohort
+ */
+export const UpdateCohortParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+
+
+
+
+export const UpdateCohortBody = zod.object({
+  "name": zod.string().min(1).optional(),
+  "state": zod.string().min(1).optional(),
+  "startDate": zod.string().optional(),
+  "endDate": zod.string().optional(),
+  "status": zod.enum(['draft', 'open', 'in_progress', 'completed', 'archived']).optional()
+})
+
+export const UpdateCohortResponse = zod.object({
+  "id": zod.int(),
+  "name": zod.string(),
+  "state": zod.string(),
+  "startDate": zod.string().nullish(),
+  "endDate": zod.string().nullish(),
+  "status": zod.enum(['draft', 'open', 'in_progress', 'completed', 'archived']),
+  "applicantCount": zod.int()
+})
+
+
+/**
+ * @summary List sponsor code batches with redemption stats
+ */
+export const ListSponsorBatchesResponseItem = zod.object({
+  "id": zod.int(),
+  "sponsorName": zod.string(),
+  "codeCount": zod.int(),
+  "redeemedCount": zod.int(),
+  "remainingCount": zod.int(),
+  "active": zod.boolean(),
+  "nearlyExhausted": zod.boolean().describe('True when ~90% or more of the batch has been redeemed.'),
+  "createdAt": zod.string()
+})
+export const ListSponsorBatchesResponse = zod.array(ListSponsorBatchesResponseItem)
+
+
+/**
+ * @summary Generate N unique single-use codes for a sponsor
+ */
+
+export const createSponsorBatchBodyCodeCountMax = 1000;
+
+
+
+export const CreateSponsorBatchBody = zod.object({
+  "sponsorName": zod.string().min(1),
+  "codeCount": zod.int().min(1).max(createSponsorBatchBodyCodeCountMax)
+})
+
+export const CreateSponsorBatchResponse = zod.object({
+  "id": zod.int(),
+  "sponsorName": zod.string(),
+  "codeCount": zod.int(),
+  "redeemedCount": zod.int(),
+  "remainingCount": zod.int(),
+  "active": zod.boolean(),
+  "nearlyExhausted": zod.boolean().describe('True when ~90% or more of the batch has been redeemed.'),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Activate/deactivate a batch
+ */
+export const UpdateSponsorBatchParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const UpdateSponsorBatchBody = zod.object({
+  "active": zod.boolean()
+})
+
+export const UpdateSponsorBatchResponse = zod.object({
+  "id": zod.int(),
+  "sponsorName": zod.string(),
+  "codeCount": zod.int(),
+  "redeemedCount": zod.int(),
+  "remainingCount": zod.int(),
+  "active": zod.boolean(),
+  "nearlyExhausted": zod.boolean().describe('True when ~90% or more of the batch has been redeemed.'),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary List codes in a batch
+ */
+export const ListSponsorBatchCodesParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const ListSponsorBatchCodesResponseItem = zod.object({
+  "id": zod.int(),
+  "code": zod.string(),
+  "active": zod.boolean(),
+  "redeemed": zod.boolean(),
+  "redeemedByApplicantId": zod.int().nullish(),
+  "redeemedByName": zod.string().nullish(),
+  "redeemedAt": zod.string().nullish()
+})
+export const ListSponsorBatchCodesResponse = zod.array(ListSponsorBatchCodesResponseItem)
+
+
+/**
+ * @summary Request a presigned URL for file upload
+ */
+
+
+
+
+
+export const RequestUploadUrlBody = zod.object({
+  "name": zod.string().min(1),
+  "size": zod.int().min(1),
+  "contentType": zod.string().min(1)
+})
+
+
+
+
+
+
+export const RequestUploadUrlResponse = zod.object({
+  "uploadURL": zod.url(),
+  "objectPath": zod.string(),
+  "metadata": zod.object({
+  "name": zod.string().min(1),
+  "size": zod.int().min(1),
+  "contentType": zod.string().min(1)
+}).optional()
+})
+
+
+/**
+ * @summary Serve a public asset from PUBLIC_OBJECT_SEARCH_PATHS
+ */
+export const GetPublicObjectParams = zod.object({
+  "filePath": zod.coerce.string()
+})
+
+export const GetPublicObjectResponse = zod.unknown()
+
+
+/**
+ * @summary Serve an object entity from PRIVATE_OBJECT_DIR
+ */
+export const GetStorageObjectParams = zod.object({
+  "objectPath": zod.coerce.string()
+})
+
+export const GetStorageObjectResponse = zod.unknown()
 
 

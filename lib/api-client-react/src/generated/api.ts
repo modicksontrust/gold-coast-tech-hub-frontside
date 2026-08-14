@@ -22,15 +22,24 @@ import type {
 import type {
   AdminStats,
   ApiMessage,
+  ApplicantCohortUpdate,
+  ApplicantDetail,
+  ApplicantRecord,
+  ApplicantStatusUpdate,
   Booking,
   BookingInput,
+  Cohort,
+  CohortInput,
+  CohortUpdate,
   ContactInput,
   ContactMessage,
   ContentBlock,
   ContentBlockUpdate,
+  ErrorEnvelope,
   HealthStatus,
   ListMembersParams,
   ListNewsParams,
+  ListSummitApplicantsParams,
   LoginInput,
   MemberRecord,
   MemberStatusUpdate,
@@ -48,11 +57,22 @@ import type {
   ProductUpdate,
   ProfileUpdate,
   RegisterInput,
+  SponsorBatch,
+  SponsorBatchInput,
+  SponsorBatchUpdate,
+  SponsorCode,
+  SponsorCodeValidateInput,
+  SponsorCodeValidation,
   SubscribeInput,
+  SummitApplicationInput,
+  SummitApplicationResult,
+  SummitApplicationStatus,
   TeamMember,
   TeamMemberInput,
   TeamMemberUpdate,
   Tier,
+  UploadUrlRequest,
+  UploadUrlResponse,
   User,
   VerificationIssued,
   VerifyInput
@@ -2975,4 +2995,1270 @@ export const useUpdateAboutContent = <TError = ErrorType<unknown>,
       > => {
       return useMutation(getUpdateAboutContentMutationOptions(options));
     }
+
+export const getValidateSponsorCodeUrl = () => {
+
+
+
+
+  return `/api/summit/sponsor-codes/validate`
+}
+
+/**
+ * @summary Live-validate a sponsor code
+ */
+export const validateSponsorCode = async (sponsorCodeValidateInput: SponsorCodeValidateInput, options?: Parameters<typeof customFetch>[1]): Promise<SponsorCodeValidation> => {
+
+  return customFetch<SponsorCodeValidation>(getValidateSponsorCodeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(sponsorCodeValidateInput)
+  }
+);}
+
+
+
+
+
+export const getValidateSponsorCodeMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof validateSponsorCode>>, TError,{data: BodyType<SponsorCodeValidateInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof validateSponsorCode>>, TError,{data: BodyType<SponsorCodeValidateInput>}, TContext> => {
+
+const mutationKey = ['validateSponsorCode'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof validateSponsorCode>>, {data: BodyType<SponsorCodeValidateInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  validateSponsorCode(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ValidateSponsorCodeMutationResult = NonNullable<Awaited<ReturnType<typeof validateSponsorCode>>>
+    export type ValidateSponsorCodeMutationBody = BodyType<SponsorCodeValidateInput>
+    export type ValidateSponsorCodeMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Live-validate a sponsor code
+ */
+export const useValidateSponsorCode = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof validateSponsorCode>>, TError,{data: BodyType<SponsorCodeValidateInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof validateSponsorCode>>,
+        TError,
+        {data: BodyType<SponsorCodeValidateInput>},
+        TContext
+      > => {
+      return useMutation(getValidateSponsorCodeMutationOptions(options));
+    }
+
+export const getSubmitSummitApplicationUrl = () => {
+
+
+
+
+  return `/api/summit/apply`
+}
+
+/**
+ * @summary Submit a Summit application (creates applicant + applicant account)
+ */
+export const submitSummitApplication = async (summitApplicationInput: SummitApplicationInput, options?: Parameters<typeof customFetch>[1]): Promise<SummitApplicationResult> => {
+
+  return customFetch<SummitApplicationResult>(getSubmitSummitApplicationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(summitApplicationInput)
+  }
+);}
+
+
+
+
+
+export const getSubmitSummitApplicationMutationOptions = <TError = ErrorType<ApiMessage>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitSummitApplication>>, TError,{data: BodyType<SummitApplicationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitSummitApplication>>, TError,{data: BodyType<SummitApplicationInput>}, TContext> => {
+
+const mutationKey = ['submitSummitApplication'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitSummitApplication>>, {data: BodyType<SummitApplicationInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  submitSummitApplication(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitSummitApplicationMutationResult = NonNullable<Awaited<ReturnType<typeof submitSummitApplication>>>
+    export type SubmitSummitApplicationMutationBody = BodyType<SummitApplicationInput>
+    export type SubmitSummitApplicationMutationError = ErrorType<ApiMessage>
+
+    /**
+ * @summary Submit a Summit application (creates applicant + applicant account)
+ */
+export const useSubmitSummitApplication = <TError = ErrorType<ApiMessage>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitSummitApplication>>, TError,{data: BodyType<SummitApplicationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof submitSummitApplication>>,
+        TError,
+        {data: BodyType<SummitApplicationInput>},
+        TContext
+      > => {
+      return useMutation(getSubmitSummitApplicationMutationOptions(options));
+    }
+
+export const getGetMySummitApplicationUrl = () => {
+
+
+
+
+  return `/api/summit/my-application`
+}
+
+/**
+ * @summary Get the logged-in applicant's application status
+ */
+export const getMySummitApplication = async ( options?: Parameters<typeof customFetch>[1]): Promise<SummitApplicationStatus> => {
+
+  return customFetch<SummitApplicationStatus>(getGetMySummitApplicationUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMySummitApplicationQueryKey = () => {
+    return [
+    `/api/summit/my-application`
+    ] as const;
+    }
+
+
+export const getGetMySummitApplicationQueryOptions = <TData = Awaited<ReturnType<typeof getMySummitApplication>>, TError = ErrorType<ApiMessage>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMySummitApplication>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMySummitApplicationQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMySummitApplication>>> = ({ signal }) => getMySummitApplication({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMySummitApplication>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetMySummitApplicationQueryResult = NonNullable<Awaited<ReturnType<typeof getMySummitApplication>>>
+export type GetMySummitApplicationQueryError = ErrorType<ApiMessage>
+
+
+/**
+ * @summary Get the logged-in applicant's application status
+ */
+
+export function useGetMySummitApplication<TData = Awaited<ReturnType<typeof getMySummitApplication>>, TError = ErrorType<ApiMessage>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getMySummitApplication>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetMySummitApplicationQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListSummitApplicantsUrl = (params?: ListSummitApplicantsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/admin/summit/applicants?${stringifiedParams}` : `/api/admin/summit/applicants`
+}
+
+/**
+ * @summary List/filter Summit applicants
+ */
+export const listSummitApplicants = async (params?: ListSummitApplicantsParams, options?: Parameters<typeof customFetch>[1]): Promise<ApplicantRecord[]> => {
+
+  return customFetch<ApplicantRecord[]>(getListSummitApplicantsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListSummitApplicantsQueryKey = (params?: ListSummitApplicantsParams,) => {
+    return [
+    `/api/admin/summit/applicants`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListSummitApplicantsQueryOptions = <TData = Awaited<ReturnType<typeof listSummitApplicants>>, TError = ErrorType<unknown>>(params?: ListSummitApplicantsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listSummitApplicants>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListSummitApplicantsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listSummitApplicants>>> = ({ signal }) => listSummitApplicants(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listSummitApplicants>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListSummitApplicantsQueryResult = NonNullable<Awaited<ReturnType<typeof listSummitApplicants>>>
+export type ListSummitApplicantsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List/filter Summit applicants
+ */
+
+export function useListSummitApplicants<TData = Awaited<ReturnType<typeof listSummitApplicants>>, TError = ErrorType<unknown>>(
+ params?: ListSummitApplicantsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listSummitApplicants>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListSummitApplicantsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetSummitApplicantUrl = (id: number,) => {
+
+
+
+
+  return `/api/admin/summit/applicants/${id}`
+}
+
+/**
+ * @summary Full applicant profile for review
+ */
+export const getSummitApplicant = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<ApplicantDetail> => {
+
+  return customFetch<ApplicantDetail>(getGetSummitApplicantUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSummitApplicantQueryKey = (id: number,) => {
+    return [
+    `/api/admin/summit/applicants/${id}`
+    ] as const;
+    }
+
+
+export const getGetSummitApplicantQueryOptions = <TData = Awaited<ReturnType<typeof getSummitApplicant>>, TError = ErrorType<ApiMessage>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getSummitApplicant>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSummitApplicantQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSummitApplicant>>> = ({ signal }) => getSummitApplicant(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSummitApplicant>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetSummitApplicantQueryResult = NonNullable<Awaited<ReturnType<typeof getSummitApplicant>>>
+export type GetSummitApplicantQueryError = ErrorType<ApiMessage>
+
+
+/**
+ * @summary Full applicant profile for review
+ */
+
+export function useGetSummitApplicant<TData = Awaited<ReturnType<typeof getSummitApplicant>>, TError = ErrorType<ApiMessage>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getSummitApplicant>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetSummitApplicantQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpdateApplicantStatusUrl = (id: number,) => {
+
+
+
+
+  return `/api/admin/summit/applicants/${id}/status`
+}
+
+/**
+ * @summary Approve/reject or otherwise update an applicant's status
+ */
+export const updateApplicantStatus = async (id: number,
+    applicantStatusUpdate: ApplicantStatusUpdate, options?: Parameters<typeof customFetch>[1]): Promise<ApplicantRecord> => {
+
+  return customFetch<ApplicantRecord>(getUpdateApplicantStatusUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(applicantStatusUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateApplicantStatusMutationOptions = <TError = ErrorType<ApiMessage>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateApplicantStatus>>, TError,{id: number;data: BodyType<ApplicantStatusUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateApplicantStatus>>, TError,{id: number;data: BodyType<ApplicantStatusUpdate>}, TContext> => {
+
+const mutationKey = ['updateApplicantStatus'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateApplicantStatus>>, {id: number;data: BodyType<ApplicantStatusUpdate>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateApplicantStatus(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateApplicantStatusMutationResult = NonNullable<Awaited<ReturnType<typeof updateApplicantStatus>>>
+    export type UpdateApplicantStatusMutationBody = BodyType<ApplicantStatusUpdate>
+    export type UpdateApplicantStatusMutationError = ErrorType<ApiMessage>
+
+    /**
+ * @summary Approve/reject or otherwise update an applicant's status
+ */
+export const useUpdateApplicantStatus = <TError = ErrorType<ApiMessage>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateApplicantStatus>>, TError,{id: number;data: BodyType<ApplicantStatusUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateApplicantStatus>>,
+        TError,
+        {id: number;data: BodyType<ApplicantStatusUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateApplicantStatusMutationOptions(options));
+    }
+
+export const getAssignApplicantCohortUrl = (id: number,) => {
+
+
+
+
+  return `/api/admin/summit/applicants/${id}/cohort`
+}
+
+/**
+ * @summary Assign or clear an applicant's cohort
+ */
+export const assignApplicantCohort = async (id: number,
+    applicantCohortUpdate: ApplicantCohortUpdate, options?: Parameters<typeof customFetch>[1]): Promise<ApplicantRecord> => {
+
+  return customFetch<ApplicantRecord>(getAssignApplicantCohortUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(applicantCohortUpdate)
+  }
+);}
+
+
+
+
+
+export const getAssignApplicantCohortMutationOptions = <TError = ErrorType<ApiMessage>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof assignApplicantCohort>>, TError,{id: number;data: BodyType<ApplicantCohortUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof assignApplicantCohort>>, TError,{id: number;data: BodyType<ApplicantCohortUpdate>}, TContext> => {
+
+const mutationKey = ['assignApplicantCohort'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof assignApplicantCohort>>, {id: number;data: BodyType<ApplicantCohortUpdate>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  assignApplicantCohort(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AssignApplicantCohortMutationResult = NonNullable<Awaited<ReturnType<typeof assignApplicantCohort>>>
+    export type AssignApplicantCohortMutationBody = BodyType<ApplicantCohortUpdate>
+    export type AssignApplicantCohortMutationError = ErrorType<ApiMessage>
+
+    /**
+ * @summary Assign or clear an applicant's cohort
+ */
+export const useAssignApplicantCohort = <TError = ErrorType<ApiMessage>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof assignApplicantCohort>>, TError,{id: number;data: BodyType<ApplicantCohortUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof assignApplicantCohort>>,
+        TError,
+        {id: number;data: BodyType<ApplicantCohortUpdate>},
+        TContext
+      > => {
+      return useMutation(getAssignApplicantCohortMutationOptions(options));
+    }
+
+export const getListCohortsUrl = () => {
+
+
+
+
+  return `/api/admin/summit/cohorts`
+}
+
+/**
+ * @summary List cohorts
+ */
+export const listCohorts = async ( options?: Parameters<typeof customFetch>[1]): Promise<Cohort[]> => {
+
+  return customFetch<Cohort[]>(getListCohortsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListCohortsQueryKey = () => {
+    return [
+    `/api/admin/summit/cohorts`
+    ] as const;
+    }
+
+
+export const getListCohortsQueryOptions = <TData = Awaited<ReturnType<typeof listCohorts>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCohorts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListCohortsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listCohorts>>> = ({ signal }) => listCohorts({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCohorts>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListCohortsQueryResult = NonNullable<Awaited<ReturnType<typeof listCohorts>>>
+export type ListCohortsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List cohorts
+ */
+
+export function useListCohorts<TData = Awaited<ReturnType<typeof listCohorts>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listCohorts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListCohortsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateCohortUrl = () => {
+
+
+
+
+  return `/api/admin/summit/cohorts`
+}
+
+/**
+ * @summary Create a cohort
+ */
+export const createCohort = async (cohortInput: CohortInput, options?: Parameters<typeof customFetch>[1]): Promise<Cohort> => {
+
+  return customFetch<Cohort>(getCreateCohortUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(cohortInput)
+  }
+);}
+
+
+
+
+
+export const getCreateCohortMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCohort>>, TError,{data: BodyType<CohortInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createCohort>>, TError,{data: BodyType<CohortInput>}, TContext> => {
+
+const mutationKey = ['createCohort'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createCohort>>, {data: BodyType<CohortInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createCohort(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateCohortMutationResult = NonNullable<Awaited<ReturnType<typeof createCohort>>>
+    export type CreateCohortMutationBody = BodyType<CohortInput>
+    export type CreateCohortMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Create a cohort
+ */
+export const useCreateCohort = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCohort>>, TError,{data: BodyType<CohortInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createCohort>>,
+        TError,
+        {data: BodyType<CohortInput>},
+        TContext
+      > => {
+      return useMutation(getCreateCohortMutationOptions(options));
+    }
+
+export const getUpdateCohortUrl = (id: number,) => {
+
+
+
+
+  return `/api/admin/summit/cohorts/${id}`
+}
+
+/**
+ * @summary Edit a cohort
+ */
+export const updateCohort = async (id: number,
+    cohortUpdate: CohortUpdate, options?: Parameters<typeof customFetch>[1]): Promise<Cohort> => {
+
+  return customFetch<Cohort>(getUpdateCohortUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(cohortUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateCohortMutationOptions = <TError = ErrorType<ApiMessage>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCohort>>, TError,{id: number;data: BodyType<CohortUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateCohort>>, TError,{id: number;data: BodyType<CohortUpdate>}, TContext> => {
+
+const mutationKey = ['updateCohort'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateCohort>>, {id: number;data: BodyType<CohortUpdate>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateCohort(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateCohortMutationResult = NonNullable<Awaited<ReturnType<typeof updateCohort>>>
+    export type UpdateCohortMutationBody = BodyType<CohortUpdate>
+    export type UpdateCohortMutationError = ErrorType<ApiMessage>
+
+    /**
+ * @summary Edit a cohort
+ */
+export const useUpdateCohort = <TError = ErrorType<ApiMessage>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateCohort>>, TError,{id: number;data: BodyType<CohortUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateCohort>>,
+        TError,
+        {id: number;data: BodyType<CohortUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateCohortMutationOptions(options));
+    }
+
+export const getListSponsorBatchesUrl = () => {
+
+
+
+
+  return `/api/admin/summit/sponsor-batches`
+}
+
+/**
+ * @summary List sponsor code batches with redemption stats
+ */
+export const listSponsorBatches = async ( options?: Parameters<typeof customFetch>[1]): Promise<SponsorBatch[]> => {
+
+  return customFetch<SponsorBatch[]>(getListSponsorBatchesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListSponsorBatchesQueryKey = () => {
+    return [
+    `/api/admin/summit/sponsor-batches`
+    ] as const;
+    }
+
+
+export const getListSponsorBatchesQueryOptions = <TData = Awaited<ReturnType<typeof listSponsorBatches>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listSponsorBatches>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListSponsorBatchesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listSponsorBatches>>> = ({ signal }) => listSponsorBatches({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listSponsorBatches>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListSponsorBatchesQueryResult = NonNullable<Awaited<ReturnType<typeof listSponsorBatches>>>
+export type ListSponsorBatchesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List sponsor code batches with redemption stats
+ */
+
+export function useListSponsorBatches<TData = Awaited<ReturnType<typeof listSponsorBatches>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listSponsorBatches>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListSponsorBatchesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateSponsorBatchUrl = () => {
+
+
+
+
+  return `/api/admin/summit/sponsor-batches`
+}
+
+/**
+ * @summary Generate N unique single-use codes for a sponsor
+ */
+export const createSponsorBatch = async (sponsorBatchInput: SponsorBatchInput, options?: Parameters<typeof customFetch>[1]): Promise<SponsorBatch> => {
+
+  return customFetch<SponsorBatch>(getCreateSponsorBatchUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(sponsorBatchInput)
+  }
+);}
+
+
+
+
+
+export const getCreateSponsorBatchMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSponsorBatch>>, TError,{data: BodyType<SponsorBatchInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createSponsorBatch>>, TError,{data: BodyType<SponsorBatchInput>}, TContext> => {
+
+const mutationKey = ['createSponsorBatch'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSponsorBatch>>, {data: BodyType<SponsorBatchInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createSponsorBatch(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateSponsorBatchMutationResult = NonNullable<Awaited<ReturnType<typeof createSponsorBatch>>>
+    export type CreateSponsorBatchMutationBody = BodyType<SponsorBatchInput>
+    export type CreateSponsorBatchMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Generate N unique single-use codes for a sponsor
+ */
+export const useCreateSponsorBatch = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSponsorBatch>>, TError,{data: BodyType<SponsorBatchInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createSponsorBatch>>,
+        TError,
+        {data: BodyType<SponsorBatchInput>},
+        TContext
+      > => {
+      return useMutation(getCreateSponsorBatchMutationOptions(options));
+    }
+
+export const getUpdateSponsorBatchUrl = (id: number,) => {
+
+
+
+
+  return `/api/admin/summit/sponsor-batches/${id}`
+}
+
+/**
+ * @summary Activate/deactivate a batch
+ */
+export const updateSponsorBatch = async (id: number,
+    sponsorBatchUpdate: SponsorBatchUpdate, options?: Parameters<typeof customFetch>[1]): Promise<SponsorBatch> => {
+
+  return customFetch<SponsorBatch>(getUpdateSponsorBatchUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(sponsorBatchUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateSponsorBatchMutationOptions = <TError = ErrorType<ApiMessage>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSponsorBatch>>, TError,{id: number;data: BodyType<SponsorBatchUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateSponsorBatch>>, TError,{id: number;data: BodyType<SponsorBatchUpdate>}, TContext> => {
+
+const mutationKey = ['updateSponsorBatch'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateSponsorBatch>>, {id: number;data: BodyType<SponsorBatchUpdate>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateSponsorBatch(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateSponsorBatchMutationResult = NonNullable<Awaited<ReturnType<typeof updateSponsorBatch>>>
+    export type UpdateSponsorBatchMutationBody = BodyType<SponsorBatchUpdate>
+    export type UpdateSponsorBatchMutationError = ErrorType<ApiMessage>
+
+    /**
+ * @summary Activate/deactivate a batch
+ */
+export const useUpdateSponsorBatch = <TError = ErrorType<ApiMessage>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSponsorBatch>>, TError,{id: number;data: BodyType<SponsorBatchUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateSponsorBatch>>,
+        TError,
+        {id: number;data: BodyType<SponsorBatchUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateSponsorBatchMutationOptions(options));
+    }
+
+export const getListSponsorBatchCodesUrl = (id: number,) => {
+
+
+
+
+  return `/api/admin/summit/sponsor-batches/${id}/codes`
+}
+
+/**
+ * @summary List codes in a batch
+ */
+export const listSponsorBatchCodes = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<SponsorCode[]> => {
+
+  return customFetch<SponsorCode[]>(getListSponsorBatchCodesUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListSponsorBatchCodesQueryKey = (id: number,) => {
+    return [
+    `/api/admin/summit/sponsor-batches/${id}/codes`
+    ] as const;
+    }
+
+
+export const getListSponsorBatchCodesQueryOptions = <TData = Awaited<ReturnType<typeof listSponsorBatchCodes>>, TError = ErrorType<unknown>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listSponsorBatchCodes>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListSponsorBatchCodesQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listSponsorBatchCodes>>> = ({ signal }) => listSponsorBatchCodes(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listSponsorBatchCodes>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListSponsorBatchCodesQueryResult = NonNullable<Awaited<ReturnType<typeof listSponsorBatchCodes>>>
+export type ListSponsorBatchCodesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List codes in a batch
+ */
+
+export function useListSponsorBatchCodes<TData = Awaited<ReturnType<typeof listSponsorBatchCodes>>, TError = ErrorType<unknown>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listSponsorBatchCodes>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListSponsorBatchCodesQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getRequestUploadUrlUrl = () => {
+
+
+
+
+  return `/api/storage/uploads/request-url`
+}
+
+/**
+ * @summary Request a presigned URL for file upload
+ */
+export const requestUploadUrl = async (uploadUrlRequest: UploadUrlRequest, options?: Parameters<typeof customFetch>[1]): Promise<UploadUrlResponse> => {
+
+  return customFetch<UploadUrlResponse>(getRequestUploadUrlUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(uploadUrlRequest)
+  }
+);}
+
+
+
+
+
+export const getRequestUploadUrlMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestUploadUrl>>, TError,{data: BodyType<UploadUrlRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof requestUploadUrl>>, TError,{data: BodyType<UploadUrlRequest>}, TContext> => {
+
+const mutationKey = ['requestUploadUrl'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestUploadUrl>>, {data: BodyType<UploadUrlRequest>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  requestUploadUrl(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RequestUploadUrlMutationResult = NonNullable<Awaited<ReturnType<typeof requestUploadUrl>>>
+    export type RequestUploadUrlMutationBody = BodyType<UploadUrlRequest>
+    export type RequestUploadUrlMutationError = ErrorType<ErrorEnvelope>
+
+    /**
+ * @summary Request a presigned URL for file upload
+ */
+export const useRequestUploadUrl = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestUploadUrl>>, TError,{data: BodyType<UploadUrlRequest>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof requestUploadUrl>>,
+        TError,
+        {data: BodyType<UploadUrlRequest>},
+        TContext
+      > => {
+      return useMutation(getRequestUploadUrlMutationOptions(options));
+    }
+
+export const getGetPublicObjectUrl = (filePath: string,) => {
+
+
+
+
+  return `/api/storage/public-objects/${filePath}`
+}
+
+/**
+ * @summary Serve a public asset from PUBLIC_OBJECT_SEARCH_PATHS
+ */
+export const getPublicObject = async (filePath: string, options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetPublicObjectUrl(filePath),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPublicObjectQueryKey = (filePath: string,) => {
+    return [
+    `/api/storage/public-objects/${filePath}`
+    ] as const;
+    }
+
+
+export const getGetPublicObjectQueryOptions = <TData = Awaited<ReturnType<typeof getPublicObject>>, TError = ErrorType<ErrorEnvelope>>(filePath: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPublicObject>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPublicObjectQueryKey(filePath);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPublicObject>>> = ({ signal }) => getPublicObject(filePath, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: filePath !== null && filePath !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPublicObject>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetPublicObjectQueryResult = NonNullable<Awaited<ReturnType<typeof getPublicObject>>>
+export type GetPublicObjectQueryError = ErrorType<ErrorEnvelope>
+
+
+/**
+ * @summary Serve a public asset from PUBLIC_OBJECT_SEARCH_PATHS
+ */
+
+export function useGetPublicObject<TData = Awaited<ReturnType<typeof getPublicObject>>, TError = ErrorType<ErrorEnvelope>>(
+ filePath: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPublicObject>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetPublicObjectQueryOptions(filePath,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetStorageObjectUrl = (objectPath: string,) => {
+
+
+
+
+  return `/api/storage/objects/${objectPath}`
+}
+
+/**
+ * @summary Serve an object entity from PRIVATE_OBJECT_DIR
+ */
+export const getStorageObject = async (objectPath: string, options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetStorageObjectUrl(objectPath),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetStorageObjectQueryKey = (objectPath: string,) => {
+    return [
+    `/api/storage/objects/${objectPath}`
+    ] as const;
+    }
+
+
+export const getGetStorageObjectQueryOptions = <TData = Awaited<ReturnType<typeof getStorageObject>>, TError = ErrorType<ErrorEnvelope>>(objectPath: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStorageObject>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetStorageObjectQueryKey(objectPath);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStorageObject>>> = ({ signal }) => getStorageObject(objectPath, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: objectPath !== null && objectPath !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getStorageObject>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetStorageObjectQueryResult = NonNullable<Awaited<ReturnType<typeof getStorageObject>>>
+export type GetStorageObjectQueryError = ErrorType<ErrorEnvelope>
+
+
+/**
+ * @summary Serve an object entity from PRIVATE_OBJECT_DIR
+ */
+
+export function useGetStorageObject<TData = Awaited<ReturnType<typeof getStorageObject>>, TError = ErrorType<ErrorEnvelope>>(
+ objectPath: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStorageObject>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetStorageObjectQueryOptions(objectPath,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 

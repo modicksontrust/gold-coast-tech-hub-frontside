@@ -14,6 +14,8 @@ tags:
   - name: bookings
   - name: content
   - name: admin
+  - name: summit
+  - name: Storage
 paths:
   /healthz:
     get:
@@ -726,8 +728,698 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ContentBlock"
+  /summit/sponsor-codes/validate:
+    post:
+      operationId: validateSponsorCode
+      tags: [summit]
+      summary: Live-validate a sponsor code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SponsorCodeValidateInput"
+      responses:
+        "200":
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SponsorCodeValidation"
+  /summit/apply:
+    post:
+      operationId: submitSummitApplication
+      tags: [summit]
+      summary: Submit a Summit application (creates applicant + applicant account)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SummitApplicationInput"
+      responses:
+        "201":
+          description: Application received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SummitApplicationResult"
+        "400":
+          description: Invalid input, duplicate email/phone, or invalid sponsor code
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /summit/my-application:
+    get:
+      operationId: getMySummitApplication
+      tags: [summit]
+      summary: Get the logged-in applicant's application status
+      responses:
+        "200":
+          description: Application
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SummitApplicationStatus"
+        "404":
+          description: No application for this account
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /admin/summit/applicants:
+    get:
+      operationId: listSummitApplicants
+      tags: [admin]
+      summary: List/filter Summit applicants
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema: { type: string }
+        - name: state
+          in: query
+          required: false
+          schema: { type: string }
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending_review, approved, active, completed, dismissed, rejected]
+        - name: sponsorBatchId
+          in: query
+          required: false
+          schema: { type: integer }
+        - name: cohortId
+          in: query
+          required: false
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Applicants
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApplicantRecord"
+  /admin/summit/applicants/{id}:
+    get:
+      operationId: getSummitApplicant
+      tags: [admin]
+      summary: Full applicant profile for review
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Applicant detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplicantDetail"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /admin/summit/applicants/{id}/status:
+    patch:
+      operationId: updateApplicantStatus
+      tags: [admin]
+      summary: Approve/reject or otherwise update an applicant's status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicantStatusUpdate"
+      responses:
+        "200":
+          description: Updated applicant
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplicantRecord"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /admin/summit/applicants/{id}/cohort:
+    patch:
+      operationId: assignApplicantCohort
+      tags: [admin]
+      summary: Assign or clear an applicant's cohort
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicantCohortUpdate"
+      responses:
+        "200":
+          description: Updated applicant
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplicantRecord"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /admin/summit/cohorts:
+    get:
+      operationId: listCohorts
+      tags: [admin]
+      summary: List cohorts
+      responses:
+        "200":
+          description: Cohorts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Cohort"
+    post:
+      operationId: createCohort
+      tags: [admin]
+      summary: Create a cohort
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CohortInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cohort"
+  /admin/summit/cohorts/{id}:
+    patch:
+      operationId: updateCohort
+      tags: [admin]
+      summary: Edit a cohort
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CohortUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cohort"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /admin/summit/sponsor-batches:
+    get:
+      operationId: listSponsorBatches
+      tags: [admin]
+      summary: List sponsor code batches with redemption stats
+      responses:
+        "200":
+          description: Batches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SponsorBatch"
+    post:
+      operationId: createSponsorBatch
+      tags: [admin]
+      summary: Generate N unique single-use codes for a sponsor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SponsorBatchInput"
+      responses:
+        "201":
+          description: Batch created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SponsorBatch"
+  /admin/summit/sponsor-batches/{id}:
+    patch:
+      operationId: updateSponsorBatch
+      tags: [admin]
+      summary: Activate/deactivate a batch
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SponsorBatchUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SponsorBatch"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiMessage"
+  /admin/summit/sponsor-batches/{id}/codes:
+    get:
+      operationId: listSponsorBatchCodes
+      tags: [admin]
+      summary: List codes in a batch
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Codes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SponsorCode"
+  /storage/uploads/request-url:
+    post:
+      tags: [Storage]
+      operationId: requestUploadUrl
+      summary: Request a presigned URL for file upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadUrlRequest"
+      responses:
+        "200":
+          description: Presigned upload URL generated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadUrlResponse"
+        "400":
+          description: Missing or invalid required fields.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "500":
+          description: Failed to generate upload URL.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /storage/public-objects/{filePath}:
+    get:
+      tags: [Storage]
+      operationId: getPublicObject
+      summary: Serve a public asset from PUBLIC_OBJECT_SEARCH_PATHS
+      parameters:
+        - name: filePath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Object content streamed with correct Content-Type.
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: File not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /storage/objects/{objectPath}:
+    get:
+      tags: [Storage]
+      operationId: getStorageObject
+      summary: Serve an object entity from PRIVATE_OBJECT_DIR
+      parameters:
+        - name: objectPath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Object content streamed with correct Content-Type.
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: Object not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
 components:
   schemas:
+    UploadUrlRequest:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name: { type: string, minLength: 1 }
+        size: { type: integer, minimum: 1 }
+        contentType: { type: string, minLength: 1 }
+    UploadUrlResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL: { type: string, format: uri }
+        objectPath: { type: string }
+        metadata:
+          $ref: "#/components/schemas/UploadUrlRequest"
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    SponsorCodeValidateInput:
+      type: object
+      properties:
+        code: { type: string, minLength: 1 }
+      required: [code]
+    SponsorCodeValidation:
+      type: object
+      properties:
+        valid: { type: boolean }
+        sponsorName: { type: ["string", "null"] }
+        message: { type: ["string", "null"] }
+      required: [valid]
+    EmergencyContactInput:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        relationship: { type: string, minLength: 1 }
+        phone: { type: string, minLength: 5 }
+      required: [name, relationship, phone]
+    EmergencyContact:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        relationship: { type: string }
+        phone: { type: string }
+      required: [id, name, relationship, phone]
+    SummitApplicationInput:
+      type: object
+      properties:
+        firstName: { type: string, minLength: 1 }
+        lastName: { type: string, minLength: 1 }
+        email: { type: string, format: email }
+        phone: { type: string, minLength: 5 }
+        password: { type: string, minLength: 8 }
+        state: { type: string, minLength: 1 }
+        deliveryAddress: { type: string, minLength: 1 }
+        age: { type: integer, minimum: 10, maximum: 100 }
+        gender: { type: string, enum: [male, female, other] }
+        educationLevel: { type: string, minLength: 1 }
+        techExposure: { type: string, enum: [none, beginner, intermediate, advanced] }
+        portraitPath: { type: string, minLength: 1 }
+        bio: { type: string, minLength: 1 }
+        cvPath: { type: string, minLength: 1 }
+        areaOfInterest: { type: string, minLength: 1 }
+        bankName: { type: string, minLength: 1 }
+        bankAccountName: { type: string, minLength: 1 }
+        bankAccountNumber: { type: string, minLength: 6 }
+        emergencyContacts:
+          type: array
+          minItems: 2
+          items:
+            $ref: "#/components/schemas/EmergencyContactInput"
+        medicalCondition: { type: string }
+        allergies: { type: string }
+        sponsorshipType: { type: string, enum: [sponsored, self_sponsored] }
+        sponsorCode: { type: string }
+        howDidYouHear: { type: string }
+        acceptedTerms: { type: boolean }
+      required:
+        [
+          firstName,
+          lastName,
+          email,
+          phone,
+          password,
+          state,
+          deliveryAddress,
+          age,
+          gender,
+          educationLevel,
+          techExposure,
+          portraitPath,
+          bio,
+          cvPath,
+          areaOfInterest,
+          bankName,
+          bankAccountName,
+          bankAccountNumber,
+          emergencyContacts,
+          sponsorshipType,
+          acceptedTerms,
+        ]
+    SummitApplicationResult:
+      type: object
+      properties:
+        applicantId: { type: integer }
+        status: { type: string }
+        message: { type: string }
+      required: [applicantId, status, message]
+    SummitApplicationStatus:
+      type: object
+      properties:
+        applicantId: { type: integer }
+        firstName: { type: string }
+        lastName: { type: string }
+        status:
+          type: string
+          enum: [pending_review, approved, active, completed, dismissed, rejected]
+        sponsorshipType: { type: string, enum: [sponsored, self_sponsored] }
+        sponsorName: { type: ["string", "null"] }
+        cohortName: { type: ["string", "null"] }
+        reviewNote: { type: ["string", "null"] }
+        submittedAt: { type: string }
+      required:
+        [applicantId, firstName, lastName, status, sponsorshipType, submittedAt]
+    ApplicantRecord:
+      type: object
+      properties:
+        id: { type: integer }
+        firstName: { type: string }
+        lastName: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        state: { type: string }
+        age: { type: integer }
+        gender: { type: string }
+        areaOfInterest: { type: string }
+        sponsorshipType: { type: string, enum: [sponsored, self_sponsored] }
+        sponsorName: { type: ["string", "null"] }
+        cohortId: { type: ["integer", "null"] }
+        cohortName: { type: ["string", "null"] }
+        status:
+          type: string
+          enum: [pending_review, approved, active, completed, dismissed, rejected]
+        createdAt: { type: string }
+      required:
+        [
+          id,
+          firstName,
+          lastName,
+          email,
+          phone,
+          state,
+          age,
+          gender,
+          areaOfInterest,
+          sponsorshipType,
+          status,
+          createdAt,
+        ]
+    ApplicantDetail:
+      allOf:
+        - $ref: "#/components/schemas/ApplicantRecord"
+        - type: object
+          properties:
+            deliveryAddress: { type: string }
+            educationLevel: { type: string }
+            techExposure: { type: string }
+            portraitPath: { type: string }
+            bio: { type: string }
+            cvPath: { type: string }
+            bankName: { type: string }
+            bankAccountName: { type: string }
+            bankAccountNumber: { type: string }
+            medicalCondition: { type: string }
+            allergies: { type: string }
+            howDidYouHear: { type: ["string", "null"] }
+            reviewNote: { type: ["string", "null"] }
+            sponsorCode: { type: ["string", "null"] }
+            emergencyContacts:
+              type: array
+              items:
+                $ref: "#/components/schemas/EmergencyContact"
+          required:
+            [
+              deliveryAddress,
+              educationLevel,
+              techExposure,
+              portraitPath,
+              bio,
+              cvPath,
+              bankName,
+              bankAccountName,
+              bankAccountNumber,
+              medicalCondition,
+              allergies,
+              emergencyContacts,
+            ]
+    ApplicantStatusUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending_review, approved, active, completed, dismissed, rejected]
+        reviewNote: { type: string }
+      required: [status]
+    ApplicantCohortUpdate:
+      type: object
+      properties:
+        cohortId: { type: ["integer", "null"] }
+      required: [cohortId]
+    Cohort:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        state: { type: string }
+        startDate: { type: ["string", "null"] }
+        endDate: { type: ["string", "null"] }
+        status:
+          type: string
+          enum: [draft, open, in_progress, completed, archived]
+        applicantCount: { type: integer }
+      required: [id, name, state, status, applicantCount]
+    CohortInput:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        state: { type: string, minLength: 1 }
+        startDate: { type: string }
+        endDate: { type: string }
+        status:
+          type: string
+          enum: [draft, open, in_progress, completed, archived]
+      required: [name, state]
+    CohortUpdate:
+      type: object
+      minProperties: 1
+      properties:
+        name: { type: string, minLength: 1 }
+        state: { type: string, minLength: 1 }
+        startDate: { type: string }
+        endDate: { type: string }
+        status:
+          type: string
+          enum: [draft, open, in_progress, completed, archived]
+    SponsorBatch:
+      type: object
+      properties:
+        id: { type: integer }
+        sponsorName: { type: string }
+        codeCount: { type: integer }
+        redeemedCount: { type: integer }
+        remainingCount: { type: integer }
+        active: { type: boolean }
+        nearlyExhausted:
+          type: boolean
+          description: True when ~90% or more of the batch has been redeemed.
+        createdAt: { type: string }
+      required:
+        [
+          id,
+          sponsorName,
+          codeCount,
+          redeemedCount,
+          remainingCount,
+          active,
+          nearlyExhausted,
+          createdAt,
+        ]
+    SponsorBatchInput:
+      type: object
+      properties:
+        sponsorName: { type: string, minLength: 1 }
+        codeCount: { type: integer, minimum: 1, maximum: 1000 }
+      required: [sponsorName, codeCount]
+    SponsorBatchUpdate:
+      type: object
+      properties:
+        active: { type: boolean }
+      required: [active]
+    SponsorCode:
+      type: object
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        active: { type: boolean }
+        redeemed: { type: boolean }
+        redeemedByApplicantId: { type: ["integer", "null"] }
+        redeemedByName: { type: ["string", "null"] }
+        redeemedAt: { type: ["string", "null"] }
+      required: [id, code, active, redeemed]
     HealthStatus:
       type: object
       properties:
@@ -778,7 +1470,7 @@ components:
         name: { type: string }
         email: { type: string }
         phone: { type: string }
-        role: { type: string, enum: [member, admin] }
+        role: { type: string, enum: [member, applicant, admin] }
         emailVerified: { type: boolean }
         createdAt: { type: string }
       required: [id, name, email, phone, role, emailVerified, createdAt]

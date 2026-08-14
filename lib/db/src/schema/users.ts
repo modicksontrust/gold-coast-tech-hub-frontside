@@ -14,7 +14,7 @@ export const usersTable = pgTable("users", {
   email: text("email").notNull().unique(),
   phone: text("phone").notNull(),
   passwordHash: text("password_hash").notNull(),
-  role: text("role").notNull().default("member"), // member | admin
+  role: text("role").notNull().default("member"), // member | applicant | admin
   emailVerified: boolean("email_verified").notNull().default(false),
   verificationCode: text("verification_code"),
   createdAt: timestamp("created_at", { withTimezone: true })

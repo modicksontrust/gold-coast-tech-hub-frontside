@@ -73,9 +73,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
               ))}
               {user && (
                 <>
+                  {user.role === 'applicant' ? (
+                    <Link href="/application-status" className={cn("relative text-[13px] font-medium tracking-wide uppercase transition-colors hover:text-primary", location === "/application-status" ? "text-primary" : "text-foreground/60")}>
+                      My Application
+                    </Link>
+                  ) : (
                   <Link href="/dashboard" className={cn("relative text-[13px] font-medium tracking-wide uppercase transition-colors hover:text-primary", location === "/dashboard" ? "text-primary" : "text-foreground/60")}>
                     Dashboard
                   </Link>
+                  )}
                   {user.role === 'admin' && (
                     <Link href="/admin" className={cn("relative text-[13px] font-medium tracking-wide uppercase transition-colors hover:text-primary", location.startsWith("/admin") ? "text-primary" : "text-foreground/60")}>
                       Admin
@@ -131,9 +137,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 {user ? (
                   <>
                     <Button asChild variant="outline" className="w-full justify-start">
-                      <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>
-                        Dashboard
-                      </Link>
+                      {user.role === 'applicant' ? (
+                        <Link href="/application-status" onClick={() => setIsMobileMenuOpen(false)}>
+                          My Application
+                        </Link>
+                      ) : (
+                        <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>
+                          Dashboard
+                        </Link>
+                      )}
                     </Button>
                     {user.role === 'admin' && (
                       <Button asChild variant="outline" className="w-full justify-start">

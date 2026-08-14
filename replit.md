@@ -23,8 +23,9 @@ Corporate website + membership platform for Goldcoast Technologies Hub Ltd (comm
 ## Where things live
 
 - API contract: `lib/api-spec/openapi.yaml` (source of truth; run codegen after edits)
-- DB schema: `lib/db/src/schema/` (users, memberships/tiers/payments/bookings, content)
-- Routes: `artifacts/api-server/src/routes/` (auth, membership, content, admin)
+- DB schema: `lib/db/src/schema/` (users, memberships/tiers/payments/bookings, content, summit)
+- Routes: `artifacts/api-server/src/routes/` (auth, membership, content, admin, summit, admin-summit, storage)
+- Object storage (portraits/CVs): `artifacts/api-server/src/lib/objectStorage.ts` + `routes/storage.ts`; web upload hook in `lib/object-storage-web`. Files served at `/api/storage/objects/...`
 - Auth helpers: `artifacts/api-server/src/lib/auth.ts` (scrypt hashing, signed-cookie sessions, requireAuth/requireAdmin)
 - Frontend pages: `artifacts/goldcoast-hub/src/pages/`
 - Brand tokens (teal/gold/sand, Fraunces/Inter/IBM Plex Mono): `artifacts/goldcoast-hub/src/index.css`
@@ -35,7 +36,10 @@ Corporate website + membership platform for Goldcoast Technologies Hub Ltd (comm
 - Payment gateway is a DEMO (always succeeds) per user's "decide later" choice. Replace `membership/subscribe` with Paystack/Flutterwave webhook-verified flow before real payments.
 - Membership IDs: `GTH-<year>-<5-digit sequence>`, generated on first successful subscription; renewals/upgrades keep the same ID.
 - Sessions: signed httpOnly cookie (`gth_session`) via cookie-parser + SESSION_SECRET.
-- Admin panel (role `admin` on users) manages news, partners, product blurbs, about blocks, members, payments.
+- Admin panel (role `admin` on users) manages news, partners, product blurbs, about blocks, members, payments, plus Summit tabs (applications review, sponsor code batches, cohorts).
+- Summit (Niger Delta Tech & Innovation Summit): public `/apply` + `/terms`; submit creates a `summit_applicants` row + a user with role `applicant` (auto-logged-in; sees `/application-status`, not the member dashboard). Applicant statuses: `pending_review, approved, active, completed, dismissed, rejected`; cohort statuses: `draft, open, in_progress, completed, archived`.
+- Sponsor codes: `XXX-8HEX` per-sponsor batches, single-use (redeemed atomically inside the apply transaction); batches flagged in admin at ≥90% redeemed. Upload validation: images jpeg/png/webp ≤5MB, docs pdf/doc/docx ≤10MB (public upload endpoint — form is pre-account).
+- Email/SMS notifications are stubbed to `summit_notifications` table until a provider is connected.
 
 ## Product
 
