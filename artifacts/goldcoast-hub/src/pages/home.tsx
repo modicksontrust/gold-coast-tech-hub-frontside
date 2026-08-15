@@ -21,15 +21,24 @@ export default function Home() {
         </div>
         
         {/* Summit call-out — top-right, above the impact badge */}
-        <div className="absolute top-6 right-4 sm:right-8 z-30 animate-in fade-in slide-in-from-top-4 duration-700">
-          <Button
-            asChild
-            className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg font-semibold px-5"
-          >
-            <Link href="/apply">
-              <Sparkles className="w-4 h-4 mr-2" /> Apply for the Summit
-            </Link>
-          </Button>
+        <div className="absolute top-6 right-4 sm:right-8 z-30 animate-in fade-in slide-in-from-top-4 duration-700 max-w-[280px] sm:max-w-xs">
+          <div className="rounded-xl border border-accent/40 bg-card/90 backdrop-blur-sm shadow-lg p-4 text-left space-y-2">
+            <p className="text-sm font-semibold text-foreground leading-snug">
+              Niger Delta Tech &amp; Innovation Summit 2026
+            </p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              A free-to-apply 30-day AI &amp; digital skills training: online courses, an intensive bootcamp, and a week of in-person product building with expert mentors — ending with awards at the Grand Finale Summit.
+            </p>
+            <Button
+              asChild
+              size="sm"
+              className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 shadow font-semibold px-4 w-full"
+            >
+              <Link href="/apply">
+                <Sparkles className="w-4 h-4 mr-2" /> Apply for the Summit
+              </Link>
+            </Button>
+          </div>
         </div>
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
