@@ -21,21 +21,21 @@ export default function Home() {
         </div>
         
         {/* Summit call-out — top-right, above the impact badge */}
-        <div className="absolute top-6 right-4 sm:right-8 z-30 animate-in fade-in slide-in-from-top-4 duration-700 max-w-[280px] sm:max-w-xs">
-          <div className="rounded-xl border border-accent/40 bg-card/90 backdrop-blur-sm shadow-lg p-4 text-left space-y-2">
-            <p className="text-sm font-semibold text-foreground leading-snug">
+        <div className="absolute top-6 right-4 sm:right-8 z-30 animate-in fade-in slide-in-from-top-4 duration-700 max-w-[220px]">
+          <div className="rounded-lg border border-accent/40 bg-card/90 backdrop-blur-sm shadow-md p-3 text-left space-y-1.5">
+            <p className="text-xs font-semibold text-foreground leading-snug">
               Niger Delta Tech &amp; Innovation Summit 2026
             </p>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              A free-to-apply 30-day AI &amp; digital skills training: online courses, an intensive bootcamp, and a week of in-person product building with expert mentors — ending with awards at the Grand Finale Summit.
+            <p className="text-[11px] text-muted-foreground leading-snug">
+              Free-to-apply 30-day AI &amp; digital skills training — online courses, bootcamp, and in-person product building with mentors.
             </p>
             <Button
               asChild
               size="sm"
-              className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 shadow font-semibold px-4 w-full"
+              className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 shadow font-semibold px-3 w-full h-8 text-xs"
             >
               <Link href="/apply">
-                <Sparkles className="w-4 h-4 mr-2" /> Apply for the Summit
+                <Sparkles className="w-3.5 h-3.5 mr-1.5" /> Apply for the Summit
               </Link>
             </Button>
           </div>
