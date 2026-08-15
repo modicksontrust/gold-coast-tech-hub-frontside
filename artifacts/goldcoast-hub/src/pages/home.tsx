@@ -21,7 +21,7 @@ export default function Home() {
         </div>
         
         {/* Summit call-out — top-right, above the impact badge */}
-        <div className="absolute top-6 right-4 sm:right-8 z-30 animate-in fade-in slide-in-from-top-4 duration-700 max-w-[220px]">
+        <div className="absolute top-2 right-4 sm:right-8 z-30 animate-in fade-in slide-in-from-top-4 duration-700 max-w-[260px]">
           <div className="rounded-lg border border-accent/40 bg-card/90 backdrop-blur-sm shadow-md p-3 text-left space-y-1.5">
             <p className="text-xs font-semibold text-foreground leading-snug">
               Niger Delta Tech &amp; Innovation Summit 2026
