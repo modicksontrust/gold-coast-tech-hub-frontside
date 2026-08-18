@@ -687,6 +687,20 @@ export const UpdateProductResponse = zod.object({
 
 
 /**
+ * @summary Get all site settings as a key-value map
+ */
+export const GetSiteSettingsResponse = zod.record(zod.string(), zod.string()).describe('Key-value map of all site settings')
+
+
+/**
+ * @summary Bulk-upsert site settings
+ */
+export const UpdateSiteSettingsBody = zod.record(zod.string(), zod.string()).describe('Key-value map of all site settings')
+
+export const UpdateSiteSettingsResponse = zod.record(zod.string(), zod.string()).describe('Key-value map of all site settings')
+
+
+/**
  * @summary Update an About page content block
  */
 export const UpdateAboutContentParams = zod.object({

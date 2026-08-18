@@ -73,8 +73,14 @@ export const contactMessagesTable = pgTable("contact_messages", {
     .defaultNow(),
 });
 
+export const siteSettingsTable = pgTable("site_settings", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+});
+
 export type Product = typeof productsTable.$inferSelect;
 export type Partner = typeof partnersTable.$inferSelect;
 export type TeamMember = typeof teamMembersTable.$inferSelect;
 export type NewsItem = typeof newsItemsTable.$inferSelect;
 export type ContentBlock = typeof contentBlocksTable.$inferSelect;
+export type SiteSetting = typeof siteSettingsTable.$inferSelect;

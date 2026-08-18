@@ -732,6 +732,11 @@ export interface ContactMessage {
   createdAt: string;
 }
 
+/**
+ * Key-value map of all site settings
+ */
+export interface SiteSettings {[key: string]: string}
+
 export interface AdminStats {
   totalMembers: number;
   activeMembers: number;

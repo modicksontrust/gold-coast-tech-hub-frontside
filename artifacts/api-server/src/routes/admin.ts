@@ -12,6 +12,7 @@ import {
   teamMembersTable,
   productsTable,
   contentBlocksTable,
+  siteSettingsTable,
   newsletterSubscribersTable,
   contactMessagesTable,
 } from "@workspace/db";
@@ -350,6 +351,31 @@ router.patch("/admin/products/:id", async (req, res): Promise<void> => {
     return;
   }
   res.json(row);
+});
+
+router.put("/admin/settings", async (req, res): Promise<void> => {
+  const body = req.body;
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    res.status(400).json({ message: "Body must be a key-value object" });
+    return;
+  }
+  const entries = Object.entries(body as Record<string, unknown>)
+    .filter(([, v]) => typeof v === "string")
+    .map(([key, value]) => ({ key, value: value as string }));
+  if (entries.length === 0) {
+    res.json({});
+    return;
+  }
+  for (const entry of entries) {
+    await db
+      .insert(siteSettingsTable)
+      .values(entry)
+      .onConflictDoUpdate({ target: siteSettingsTable.key, set: { value: entry.value } });
+  }
+  const rows = await db.select().from(siteSettingsTable);
+  const map: Record<string, string> = {};
+  for (const r of rows) map[r.key] = r.value;
+  res.json(map);
 });
 
 router.put("/admin/about/:key", async (req, res): Promise<void> => {

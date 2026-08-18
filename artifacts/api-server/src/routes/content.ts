@@ -7,6 +7,7 @@ import {
   newsItemsTable,
   teamMembersTable,
   contentBlocksTable,
+  siteSettingsTable,
   newsletterSubscribersTable,
   contactMessagesTable,
 } from "@workspace/db";
@@ -31,6 +32,13 @@ export function newsToApi(n: typeof newsItemsTable.$inferSelect) {
     publishedAt: n.publishedAt.toISOString(),
   };
 }
+
+router.get("/settings", async (_req, res): Promise<void> => {
+  const rows = await db.select().from(siteSettingsTable);
+  const map: Record<string, string> = {};
+  for (const r of rows) map[r.key] = r.value;
+  res.json(map);
+});
 
 router.get("/products", async (_req, res): Promise<void> => {
   const rows = await db

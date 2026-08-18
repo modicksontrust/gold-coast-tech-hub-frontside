@@ -67,6 +67,7 @@ export * from './product';
 export * from './productUpdate';
 export * from './profileUpdate';
 export * from './registerInput';
+export * from './siteSettings';
 export * from './sponsorBatch';
 export * from './sponsorBatchInput';
 export * from './sponsorBatchUpdate';

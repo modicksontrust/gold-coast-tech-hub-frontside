@@ -1,7 +1,8 @@
 import { useGetCurrentUser, useGetAdminStats, useListMembers, useUpdateMemberStatus, useListAllPayments, useListNewsletterSubscribers } from "@workspace/api-client-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, CreditCard, Mail, Settings, Activity, FileText, Download, ClipboardList, Ticket, Layers } from "lucide-react";
+import { Users, CreditCard, Mail, Activity, FileText, Download, ClipboardList, Ticket, Layers } from "lucide-react";
 import { SummitApplicantsTab, SponsorCodesTab, CohortsTab } from "@/components/admin-summit";
+import { ContentManagementTab } from "@/components/admin-content";
 import { useLocation } from "wouter";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
@@ -62,11 +63,7 @@ export default function Admin() {
           </TabsContent>
 
           <TabsContent value="content">
-            <div className="bg-card border border-border/60 rounded-xl p-8 text-center text-muted-foreground">
-              <Settings className="w-12 h-12 mx-auto mb-4 opacity-20" />
-              <p>Content Management (News, Partners, Products) connects here.</p>
-              <p className="text-sm mt-2">API endpoints exist, build forms similarly to Contact.</p>
-            </div>
+            <ContentManagementTab />
           </TabsContent>
 
           <TabsContent value="applications">

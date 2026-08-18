@@ -1,11 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, CheckCircle2, ChevronRight, Globe, Layers, Sparkles, Users } from "lucide-react";
-import { useListProducts, useListNews } from "@workspace/api-client-react";
+import { ArrowRight, CheckCircle2, ChevronRight, Sparkles } from "lucide-react";
+import { useListProducts, useListNews, useGetSiteSettings } from "@workspace/api-client-react";
 
 export default function Home() {
   const { data: products } = useListProducts();
   const { data: news } = useListNews();
+  const { data: settings } = useGetSiteSettings();
+
+  const s = (key: string, fallback = "") => settings?.[key] ?? fallback;
 
   return (
     <div className="flex flex-col w-full">
@@ -20,14 +23,14 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/95 to-background z-10" />
         </div>
         
-        {/* Summit call-out — top-right, above the impact badge */}
+        {/* Summit call-out — top-right */}
         <div className="absolute top-2 right-4 sm:right-8 z-30 animate-in fade-in slide-in-from-top-4 duration-700 max-w-[260px]">
           <div className="rounded-lg border border-accent/40 bg-card/90 backdrop-blur-sm shadow-md p-3 text-left space-y-1.5">
             <p className="text-xs font-semibold text-foreground leading-snug">
-              Niger Delta Tech &amp; Innovation Summit 2026
+              {s("summit_callout_title", "Niger Delta Tech & Innovation Summit 2026")}
             </p>
             <p className="text-[11px] text-muted-foreground leading-snug">
-              Free-to-apply 30-day AI &amp; digital skills training — online courses, bootcamp, and in-person product building with mentors.
+              {s("summit_callout_desc", "Free-to-apply 30-day AI & digital skills training — online courses, bootcamp, and in-person product building with mentors.")}
             </p>
             <Button
               asChild
@@ -35,7 +38,7 @@ export default function Home() {
               className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 shadow font-semibold px-3 w-full h-8 text-xs"
             >
               <Link href="/apply">
-                <Sparkles className="w-3.5 h-3.5 mr-1.5" /> Apply for the Summit
+                <Sparkles className="w-3.5 h-3.5 mr-1.5" /> {s("summit_callout_cta", "Apply for the Summit")}
               </Link>
             </Button>
           </div>
@@ -48,27 +51,27 @@ export default function Home() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
               </span>
-              12+ Years of Impact in the Niger Delta
+              {s("hero_badge", "12+ Years of Impact in the Niger Delta")}
             </div>
             
             <h1 className="text-5xl md:text-7xl font-serif font-bold text-foreground leading-[1.1] tracking-tight">
-              Where the Delta Meets <br className="hidden md:block"/>
-              <span className="text-primary italic">the Digital.</span>
+              {s("hero_headline_1", "Where the Delta Meets")} <br className="hidden md:block"/>
+              <span className="text-primary italic">{s("hero_headline_2", "the Digital.")}</span>
             </h1>
             
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto font-sans">
-              Goldcoast Technologies Hub is the commercial tech arm of the Goldcoast Developmental Foundation. We build world-class digital products and provide a premium workspace for innovators.
+              {s("hero_subtext", "Goldcoast Technologies Hub is the commercial tech arm of the Goldcoast Developmental Foundation. We build world-class digital products and provide a premium workspace for innovators.")}
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
               <Button asChild size="lg" className="w-full sm:w-auto text-lg h-14 px-8 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
                 <Link href="/membership">
-                  Join the Workspace
+                  {s("hero_cta_primary", "Join the Workspace")}
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="w-full sm:w-auto text-lg h-14 px-8 rounded-md border-border/80 bg-background/50 backdrop-blur hover:bg-muted transition-all">
                 <Link href="/products">
-                  Explore Products
+                  {s("hero_cta_secondary", "Explore Products")}
                 </Link>
               </Button>
             </div>
@@ -80,22 +83,12 @@ export default function Home() {
       <section className="border-y border-border/50 bg-muted/30 py-12 relative z-30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-border/40">
-            <div className="space-y-2">
-              <h3 className="text-4xl font-serif font-semibold text-primary">12+</h3>
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Years Active</p>
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-4xl font-serif font-semibold text-primary">4</h3>
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Flagship Products</p>
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-4xl font-serif font-semibold text-primary">500+</h3>
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Community Members</p>
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-4xl font-serif font-semibold text-primary">1</h3>
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Premium Hub</p>
-            </div>
+            {[1,2,3,4].map(i => (
+              <div key={i} className="space-y-2">
+                <h3 className="text-4xl font-serif font-semibold text-primary">{s(`stat_${i}_value`, "—")}</h3>
+                <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{s(`stat_${i}_label`, "")}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -105,9 +98,9 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div className="max-w-2xl space-y-4">
-              <h2 className="text-4xl font-serif font-bold text-foreground">Digital Infrastructure for a Modern Economy</h2>
+              <h2 className="text-4xl font-serif font-bold text-foreground">{s("products_heading", "Digital Infrastructure for a Modern Economy")}</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Beyond physical spaces, we build platforms that solve real problems in property, education, employment, and commerce.
+                {s("products_subtext", "Beyond physical spaces, we build platforms that solve real problems in property, education, employment, and commerce.")}
               </p>
             </div>
             <Button asChild variant="ghost" className="group font-medium text-primary hover:text-primary/80 hover:bg-primary/5">
@@ -125,7 +118,6 @@ export default function Home() {
                 "/product-access.jpg",
                 "/product-pokipoki.jpg",
               ];
-              
               return (
                 <div key={product.id} className="group relative rounded-2xl overflow-hidden border border-border/60 bg-card hover-elevate transition-all duration-500 hover:border-primary/30">
                   <div className="aspect-[21/9] relative overflow-hidden bg-muted">
@@ -167,8 +159,8 @@ export default function Home() {
       <section className="py-24 bg-muted/30 border-t border-border/50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <h2 className="text-4xl font-serif font-bold text-foreground">Latest from the Hub</h2>
-            <p className="text-lg text-muted-foreground">Updates, events, and insights from our ecosystem.</p>
+            <h2 className="text-4xl font-serif font-bold text-foreground">{s("news_heading", "Latest from the Hub")}</h2>
+            <p className="text-lg text-muted-foreground">{s("news_subtext", "Updates, events, and insights from our ecosystem.")}</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

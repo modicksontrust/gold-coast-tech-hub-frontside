@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "./ui/button";
-import { useGetCurrentUser, useLogout } from "@workspace/api-client-react";
+import { useGetCurrentUser, useLogout, useGetSiteSettings } from "@workspace/api-client-react";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const logoutMutation = useLogout();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { toast } = useToast();
+  const { data: settings } = useGetSiteSettings();
+  const s = (key: string, fallback = "") => settings?.[key] ?? fallback;
 
   const handleLogout = () => {
     logoutMutation.mutate(undefined, {
@@ -189,9 +191,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <Link href="/" className="flex items-center gap-3">
                 <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-10 w-10 object-cover rounded-md border border-accent/40" />
               </Link>
-              <p className="text-secondary-foreground/70 text-sm leading-relaxed max-w-xs">
-                Where the Delta Meets the Digital. 
-                <br />Building a credible, rooted tech ecosystem in the Niger Delta.
+              <p className="text-secondary-foreground/70 text-sm leading-relaxed max-w-xs whitespace-pre-line">
+                {s("footer_tagline", "Where the Delta Meets the Digital.\nBuilding a credible, rooted tech ecosystem in the Niger Delta.")}
               </p>
             </div>
             
@@ -217,15 +218,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h4 className="font-serif text-lg font-medium mb-6">Contact</h4>
               <ul className="space-y-4 text-sm text-secondary-foreground/70">
-                <li>Niger Delta, Nigeria</li>
-                <li>hello@goldcoasthub.org</li>
+                <li>{s("contact_address", "Niger Delta, Nigeria")}</li>
+                {s("contact_phone") && <li>{s("contact_phone")}</li>}
+                <li>{s("contact_email", "hello@goldcoasthub.org")}</li>
                 <li><Link href="/contact" className="hover:text-accent transition-colors mt-2 inline-block text-accent">Send an Inquiry &rarr;</Link></li>
               </ul>
             </div>
           </div>
           
           <div className="mt-16 pt-8 border-t border-secondary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-secondary-foreground/50">
-            <p>&copy; {new Date().getFullYear()} Goldcoast Technologies Hub Ltd. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} {s("site_name", "Goldcoast Technologies Hub Ltd")}. All rights reserved.</p>
             <div className="flex gap-4">
               <a href="#" className="hover:text-secondary-foreground">Privacy Policy</a>
               <a href="#" className="hover:text-secondary-foreground">Terms of Service</a>

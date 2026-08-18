@@ -705,6 +705,36 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Product"
+  /settings:
+    get:
+      operationId: getSiteSettings
+      tags: [content]
+      summary: Get all site settings as a key-value map
+      responses:
+        "200":
+          description: Settings map
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSettings"
+  /admin/settings:
+    put:
+      operationId: updateSiteSettings
+      tags: [admin]
+      summary: Bulk-upsert site settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteSettings"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSettings"
   /admin/about/{key}:
     put:
       operationId: updateAboutContent
@@ -1684,6 +1714,11 @@ components:
         message: { type: string }
         createdAt: { type: string }
       required: [id, name, email, category, message, createdAt]
+    SiteSettings:
+      type: object
+      description: Key-value map of all site settings
+      additionalProperties:
+        type: string
     AdminStats:
       type: object
       properties:
