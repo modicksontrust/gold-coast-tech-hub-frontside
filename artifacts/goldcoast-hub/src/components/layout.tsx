@@ -52,8 +52,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <img src="/logo.png" alt="Goldcoast Technologies Hub" className="h-9 w-9 object-cover rounded-md border border-accent/60" />
-            <span className="font-serif font-semibold text-lg hidden sm:inline-block tracking-tight text-foreground">
-              Goldcoast Tech Hub
+            <span className="hidden sm:flex flex-col leading-tight">
+              <span className="font-serif font-semibold text-lg tracking-tight text-foreground">
+                {s("site_tagline", "Goldcoast Tech Hub")}
+              </span>
+              <span className="text-[10px] font-bold tracking-wide text-foreground/80">
+                RC No. {s("company_rc_number", "9786049")}
+              </span>
             </span>
           </Link>
 
