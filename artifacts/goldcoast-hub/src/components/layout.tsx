@@ -221,6 +221,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <li>{s("contact_address", "Niger Delta, Nigeria")}</li>
                 {s("contact_phone") && <li>{s("contact_phone")}</li>}
                 <li>{s("contact_email", "hello@goldcoasthub.org")}</li>
+                <li>RC No. {s("company_rc_number", "9786049")}</li>
                 <li><Link href="/contact" className="hover:text-accent transition-colors mt-2 inline-block text-accent">Send an Inquiry &rarr;</Link></li>
               </ul>
             </div>

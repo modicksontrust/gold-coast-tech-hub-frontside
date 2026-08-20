@@ -37,6 +37,7 @@ const SETTING_GROUPS: { title: string; fields: SettingField[] }[] = [
       { key: "contact_email", label: "Email Address" },
       { key: "contact_phone", label: "Phone Number", hint: "Optional" },
       { key: "contact_address", label: "Physical Address" },
+      { key: "company_rc_number", label: "CAC Registration Number (RC No.)" },
     ],
   },
   {
@@ -109,7 +110,7 @@ export function SiteSettingsEditor() {
   const handleSave = async () => {
     if (Object.keys(edits).length === 0) return;
     setSaving(true);
-    updateSettings.mutate(edits, {
+    updateSettings.mutate({ data: edits }, {
       onSuccess: () => {
         toast({ title: "Settings saved" });
         queryClient.invalidateQueries({ queryKey: ["/api/settings"] });
