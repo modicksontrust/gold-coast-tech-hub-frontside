@@ -195,7 +195,7 @@ router.post("/summit/apply", async (req, res): Promise<void> => {
       applicantId: applicant!.id,
       channel: "email",
       subject: "Summit application received",
-      body: `Hi ${data.firstName}, your application to the Niger Delta Tech & Innovation Summit has been received and is pending review. Reference: SUMMIT-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+      body: `Hi ${data.firstName}, your application to the Niger Delta Next Summit 2026 has been received and is pending review. Reference: SUMMIT-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
     });
 
     return { user: user!, applicant: applicant! };

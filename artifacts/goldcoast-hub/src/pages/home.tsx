@@ -27,10 +27,10 @@ export default function Home() {
         <div className="absolute top-2 right-4 sm:right-8 z-30 animate-in fade-in slide-in-from-top-4 duration-700 max-w-[260px]">
           <div className="rounded-lg border border-accent/40 bg-card/90 backdrop-blur-sm shadow-md p-3 text-left space-y-1.5">
             <p className="text-xs font-semibold text-foreground leading-snug">
-              {s("summit_callout_title", "Niger Delta Tech & Innovation Summit 2026")}
+              {s("summit_callout_title", "Niger Delta Next Summit 2026")}
             </p>
             <p className="text-[11px] text-muted-foreground leading-snug">
-              {s("summit_callout_desc", "Free-to-apply 30-day AI & digital skills training — online courses, bootcamp, and in-person product building with mentors.")}
+              {s("summit_callout_desc", "Theme: AI & Digital Skills")}
             </p>
             <Button
               asChild

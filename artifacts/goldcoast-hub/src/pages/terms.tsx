@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ScrollText } from "lucide-react";
+import { useGetSiteSettings } from "@workspace/api-client-react";
 
 const SECTIONS: { title: string; body: string[] }[] = [
   {
@@ -57,6 +58,10 @@ const SECTIONS: { title: string; body: string[] }[] = [
 ];
 
 export default function Terms() {
+  const { data: settings } = useGetSiteSettings();
+  const summitName = settings?.summit_callout_title ?? "Niger Delta Next Summit 2026";
+  const summitTheme = settings?.summit_callout_desc ?? "Theme: AI & Digital Skills";
+
   return (
     <div className="w-full">
       <section className="bg-primary text-primary-foreground pt-20 pb-12">
@@ -71,8 +76,7 @@ export default function Terms() {
             Terms & Conditions
           </h1>
           <p className="text-primary-foreground/80 mt-2">
-            Niger Delta Tech & Innovation Summit — please read carefully before
-            applying.
+            {summitName} · {summitTheme} — please read carefully before applying.
           </p>
         </div>
       </section>

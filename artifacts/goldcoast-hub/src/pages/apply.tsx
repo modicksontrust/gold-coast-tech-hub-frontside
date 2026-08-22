@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import {
   useSubmitSummitApplication,
   useValidateSponsorCode,
+  useGetSiteSettings,
 } from "@workspace/api-client-react";
 import { useUpload } from "@workspace/object-storage-web";
 import { Button } from "@/components/ui/button";
@@ -119,6 +120,9 @@ export default function Apply() {
   const [, setLocation] = useLocation();
   const submitMutation = useSubmitSummitApplication();
   const validateCode = useValidateSponsorCode();
+  const { data: settings } = useGetSiteSettings();
+  const summitName = settings?.summit_callout_title ?? "Niger Delta Next Summit 2026";
+  const summitTheme = settings?.summit_callout_desc ?? "Theme: AI & Digital Skills";
 
   const [form, setForm] = useState({
     firstName: "",
@@ -305,14 +309,15 @@ export default function Apply() {
       <section className="bg-primary text-primary-foreground pt-20 pb-12">
         <div className="container mx-auto px-4 max-w-2xl">
           <span className="text-xs font-bold uppercase tracking-wider bg-accent text-accent-foreground px-2 py-1 rounded">
-            Niger Delta Tech & Innovation Summit
+            {summitName}
           </span>
           <h1 className="text-3xl md:text-4xl font-serif font-bold mt-3">
             Apply for the Summit
           </h1>
           <p className="text-primary-foreground/80 mt-2">
-            A 30-day tech learning journey. Fill in every section carefully —
-            your details are used for review, logistics, and stipends.
+            {summitTheme}. A 30-day tech learning journey. Fill in every
+            section carefully — your details are used for review, logistics,
+            and stipends.
           </p>
         </div>
       </section>

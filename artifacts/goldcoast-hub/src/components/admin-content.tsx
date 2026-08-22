@@ -87,10 +87,10 @@ const SETTING_GROUPS: { title: string; fields: SettingField[] }[] = [
     ],
   },
   {
-    title: "Summit Callout Card",
+    title: "Summit Event Details",
     fields: [
-      { key: "summit_callout_title", label: "Callout Title" },
-      { key: "summit_callout_desc", label: "Callout Description", multiline: true },
+      { key: "summit_callout_title", label: "Event Name" },
+      { key: "summit_callout_desc", label: "Theme / Description", multiline: true },
       { key: "summit_callout_cta", label: "Button Label" },
     ],
   },
